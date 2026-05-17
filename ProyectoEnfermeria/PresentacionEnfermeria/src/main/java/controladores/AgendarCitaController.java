@@ -6,30 +6,39 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.util.StringConverter;
 import request.CrearCitaRequest;
 import response.EmpleadoOptionResponse;
 import utilerias.HorarioEnfermero;
+import utilerias.User;
 
 /**
  *
  * @author Ramon Valencia
  */
 public class AgendarCitaController implements Initializable {
-
-    //OBJETOS DEL STAGE
-    @FXML
-    private ComboBox<EmpleadoOptionResponse> cbPaciente;
+    
     @FXML
     private DatePicker dpFechaCita;
+    @FXML
+    private TextField tfBusqueda;
+    @FXML
+    private TableView<EmpleadoOptionResponse> tResultados;
+    @FXML
+    private TableColumn<EmpleadoOptionResponse, String> tColumna;
+    
     @FXML
     private ComboBox<LocalTime> cbHora;
     @FXML
@@ -38,7 +47,8 @@ public class AgendarCitaController implements Initializable {
     private final LocalTime HORA_INICIO = HorarioEnfermero.HORA_INICIO;
     private final LocalTime HORA_FIN = HorarioEnfermero.HORA_FIN;
 
-    private ClienteApi cliente;
+    private final ClienteApi cliente = new ClienteApi();
+    
     private PantallaCitasController controller;
 
     /**
@@ -49,40 +59,20 @@ public class AgendarCitaController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        cliente = new ClienteApi();
-        crearComboBox();
 
         LocalTime hora = HORA_INICIO;
         while (hora.isBefore(HORA_FIN)) {
             cbHora.getItems().add(hora);
             hora = hora.plusMinutes(15);
         }
-    }
-
-    /**
-     * Metodo para crear el combo box con los pacientes
-     */
-    private void crearComboBox() {
-        // Configuración del Converter para poder guardar el objeto en el comboBox y que solo se muestre el nombre.
-        cbPaciente.setConverter(new StringConverter<EmpleadoOptionResponse>() {
-            @Override
-            public String toString(EmpleadoOptionResponse e) {
-                return (e == null) ? "" : e.getNombre();
-            }
-
-            @Override
-            public EmpleadoOptionResponse fromString(String s) {
-                return cbPaciente.getItems().stream().filter(e -> e.getNombre().equals(s)).findFirst().orElse(null);
-            }
-        });
-
-        // Se agrega un listener que permitira que si escribes un nombre el combobox cambiara y solo mostrara los valores que coincidan con el regex
-        cbPaciente.getEditor().textProperty().addListener((obs, oldVal, newVal) -> {
+        
+        tColumna.setCellValueFactory(empleado -> new SimpleStringProperty(empleado.getValue().getNombre()));
+        
+        tfBusqueda.textProperty().addListener((obs, oldVal, newVal) -> {
             String filtro = (newVal == null || newVal.trim().isEmpty()) ? "" : newVal;
             actualizarListaEmpleados(filtro);
         });
 
-        // Se llama al metodo sin filtro para mostrar todos los pacientes.
         actualizarListaEmpleados("");
     }
 
@@ -95,20 +85,8 @@ public class AgendarCitaController implements Initializable {
     private void actualizarListaEmpleados(String filtro) {
         cliente.buscarEmpleadosPorFiltro(filtro).thenAccept(lista -> {
             Platform.runLater(() -> {
-                TextField editor = cbPaciente.getEditor();
-
-                String currentText = editor.getText();
-
-                cbPaciente.getItems().setAll(lista);
-
-                editor.setText(currentText);
-                editor.end();
-
-                if (!lista.isEmpty() && !filtro.isEmpty()) {
-                    cbPaciente.show();
-                } else if (filtro.isEmpty()) {
-                    cbPaciente.hide();
-                }
+                ObservableList<EmpleadoOptionResponse> resultados = FXCollections.observableArrayList(lista);
+                tResultados.setItems(resultados);
             });
         }).exceptionally(ex -> {
             cerrarVentana();
@@ -128,7 +106,7 @@ public class AgendarCitaController implements Initializable {
             cliente.enviarCita(cita).thenAccept(res -> {
                 mostrarAlerta("Éxito", "La cita se ha agendado correctamente.", Alert.AlertType.INFORMATION);
                 cerrarVentana();
-                controller.generarPaginador();
+                controller.cargarCitasPendientes();
             })
                     .exceptionally(ex -> {
                         mostrarAlerta("Error de Conexión", "No se pudo guardar la cita: " + ex.getCause().getMessage(), Alert.AlertType.ERROR);
@@ -138,9 +116,7 @@ public class AgendarCitaController implements Initializable {
     }
 
     @FXML
-    private void cancelar() {
-        cerrarVentana();
-    }
+    private void cancelar() { cerrarVentana(); }
 
     /**
      * Metodo para validar los campos de la cita y asegurarse de que no sean
@@ -149,7 +125,7 @@ public class AgendarCitaController implements Initializable {
      * @return
      */
     private boolean validarCita() {
-        if (cbPaciente.getSelectionModel().getSelectedItem() == null) {
+        if (tResultados.getSelectionModel().getSelectedItem() == null) {
             mostrarAlerta("Error", "Debe seleccionar un empleado para agendar una cita.", Alert.AlertType.ERROR);
             return false;
         }
@@ -170,13 +146,11 @@ public class AgendarCitaController implements Initializable {
      * @return
      */
     private CrearCitaRequest crearCita() {
-        EmpleadoOptionResponse seleccionado = cbPaciente.getSelectionModel().getSelectedItem();
+        EmpleadoOptionResponse seleccionado = tResultados.getSelectionModel().getSelectedItem();
         Integer idEmpleado = seleccionado.getIdEmpleado();
         LocalDateTime fechaCita = LocalDateTime.of(dpFechaCita.getValue(), cbHora.getValue());
         String motivo = txtDescripcion.getText();
-        // Harcodeado por lo mientras JEJE
-        Integer idEnfermero = 1;
-        return new CrearCitaRequest(fechaCita, motivo, idEmpleado, idEnfermero);
+        return new CrearCitaRequest(fechaCita, motivo, idEmpleado, User.getId());
     }
 
     /**
@@ -184,8 +158,8 @@ public class AgendarCitaController implements Initializable {
      */
     private void cerrarVentana() {
         Platform.runLater(() -> {
-            if (cbPaciente.getScene() != null && cbPaciente.getScene().getWindow() != null) {
-                Stage stage = (Stage) cbPaciente.getScene().getWindow();
+            if (tResultados.getScene() != null && tResultados.getScene().getWindow() != null) {
+                Stage stage = (Stage) tResultados.getScene().getWindow();
                 stage.close();
             }
         });

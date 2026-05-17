@@ -30,7 +30,6 @@ import utilerias.Utils;
  */
 public class PantallaCitasController implements Initializable {
 
-    //OBJETOS DEL STAGE
     @FXML
     private DatePicker datePicker;
     @FXML
@@ -38,8 +37,7 @@ public class PantallaCitasController implements Initializable {
     @FXML
     private Label lblFechaSeleccionada;
 
-    // CONSTANTES
-    private final int CITAS_POR_PAGINA = 5;
+    private final int CITAS_POR_PAGINA = 6;
 
     private List<CitaPendienteResponse> citasPendientes = new ArrayList<>();
     
@@ -63,7 +61,15 @@ public class PantallaCitasController implements Initializable {
      */
     private void generarDatePicker() {
         datePicker.valueProperty().addListener((observable, oldDate, newDate) -> {
+            // Si se seleccionó una fecha
             if (newDate != null) {
+                // Limpia la lista de citas pendientes para reiniciar la tabla en caso de no encontrar
+                // en la fecha seleccionada
+                citasPendientes.clear();
+                // Carga la lista de citas
+                generarPaginador();
+                
+                // Busca la citas de la fecha seleccionada
                 cliente.obtenerCitasPorFecha(newDate)
                         .thenAccept(citas -> {
                             if (citas == null) {
@@ -83,7 +89,7 @@ public class PantallaCitasController implements Initializable {
     /**
      * Metodo encargado de cargar las citas pendientes
      */
-    private void cargarCitasPendientes() {
+    public void cargarCitasPendientes() {
         cliente.obtenerCitasPendientes().thenAccept(citas -> {
             Platform.runLater(() -> {
                 this.citasPendientes = citas;
@@ -96,7 +102,7 @@ public class PantallaCitasController implements Initializable {
      * Metodo para cargar el paginador aqui es donde se muestran las citas
      * pendientes
      */
-    public void generarPaginador() {
+    private void generarPaginador() {
         Platform.runLater(() -> {
             paginadorCitas.setPageCount(0);
             paginadorCitas.setPageFactory(null);
@@ -182,6 +188,7 @@ public class PantallaCitasController implements Initializable {
 
             DetallesCitaController controller = loader.getController();
             controller.initializeData(citaSeleccionada);
+            controller.setObserver(this);
 
             scene.getStylesheets().add(getClass().getResource("/styles/DetalleCita.css").toExternalForm());
 

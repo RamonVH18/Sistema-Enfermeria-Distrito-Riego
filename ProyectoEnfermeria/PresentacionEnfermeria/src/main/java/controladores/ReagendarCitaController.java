@@ -1,11 +1,12 @@
 package controladores;
 
-import contratos.IClienteApi;
-import injector.ClienteApiInjector;
+import clienteApi.ClienteApi;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -36,7 +37,7 @@ public class ReagendarCitaController implements Initializable{
     private LocalDateTime fechaHoraOriginal = LocalDateTime.MAX;
     private String nombreEmpleado = "N/A";
     
-    private final IClienteApi cliente = ClienteApiInjector.toClienteApi();
+    private final ClienteApi cliente = new ClienteApi();
     
     private DetallesCitaController origen;
     
@@ -46,7 +47,7 @@ public class ReagendarCitaController implements Initializable{
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         LocalTime hora = HORA_INICIO;
-        while (hora.isBefore(HORA_FIN.plusSeconds(1))) {
+        while (hora.isBefore(HORA_FIN)) {
             cbNuevaHora.getItems().add(hora);
             hora = hora.plusMinutes(15);
         }
@@ -55,19 +56,14 @@ public class ReagendarCitaController implements Initializable{
     public void obtenerCita(Integer idCita, LocalDateTime fechaHoraOriginal, String nombreEmpleado, DetallesCitaController origen){
         if(idCita != null && idCita >= 1) { this.idCita = idCita; }
         if(fechaHoraOriginal != null) { this.fechaHoraOriginal = fechaHoraOriginal; }
-        if(nombreEmpleado != null) { this.nombreEmpleado = nombreEmpleado; }
+        if(nombreEmpleado != null && !nombreEmpleado.trim().isBlank()) { this.nombreEmpleado = nombreEmpleado; }
         
         this.origen = origen;
         
         lbNombreEmpleado.setText(this.nombreEmpleado);
-        lbFechaHoraOriginal.setText(String.format("%d/%d/%d - %d:%d:%d", 
-                this.fechaHoraOriginal.getDayOfMonth(),
-                this.fechaHoraOriginal.getMonthValue(),
-                this.fechaHoraOriginal.getYear(),
-                this.fechaHoraOriginal.getHour(),
-                this.fechaHoraOriginal.getMinute(),
-                this.fechaHoraOriginal.getSecond()
-        ));
+        
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+        lbFechaHoraOriginal.setText(formatter.format(fechaHoraOriginal));
     }
     
     private boolean validarReagendacion(){

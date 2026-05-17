@@ -20,16 +20,14 @@ import javafx.stage.Stage;
  * FXML Controller class
  *
  * @author isaac
+ * @author Leonardo Flores Leyva
  */
 public class MenuPrincipalController implements Initializable {
 
     @FXML
     private StackPane mainLayout;
-
-    private Parent panelPrincipal;
-    private Parent panelCitas;
+    
     private final Map<String, Node> pantallas = new HashMap<>();
-    private final Map<String, Object> controladores = new HashMap<>();
 
     /**
      * Initializes the controller class.
@@ -37,7 +35,6 @@ public class MenuPrincipalController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         try {
-
             cargarPantalla("MenuPrincipal", "/vistas/panelPrincipal.fxml");
             cargarPantalla("PantallaCitas", "/vistas/pantallaCitas.fxml");
             cargarPantalla("HistorialPacientes", "/vistas/HistorialPacientes.fxml");
@@ -54,14 +51,11 @@ public class MenuPrincipalController implements Initializable {
         pantalla.setVisible(false);
         pantallas.put(nombre, pantalla);
         mainLayout.getChildren().add(pantalla);
-
     }
 
     private void mostrarPantalla(String nombre, String estilo) {
         Node nodo = pantallas.get(nombre);
-        if (nodo == null) {
-            return;
-        }
+        if (nodo == null) {return;}
 
         // Limpiar estilos anteriores y aplicar el nuevo
         nodo.getStyleClass().removeIf(s -> s.endsWith("-theme")); // Convención de nombres
@@ -78,7 +72,6 @@ public class MenuPrincipalController implements Initializable {
     @FXML
     private void mostrarPanelPrincipal() {
         mostrarPantalla("MenuPrincipal", "/styles/menuprincipal.css");
-
     }
 
     @FXML

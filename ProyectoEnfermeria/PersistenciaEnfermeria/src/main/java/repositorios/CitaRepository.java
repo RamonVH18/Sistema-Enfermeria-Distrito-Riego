@@ -20,12 +20,12 @@ public interface CitaRepository extends JpaRepository<Cita, Integer>{
     
     Optional<Cita> findByFechaHora(LocalDateTime fechaHora);
     
-    List<Cita> findByEstado(EstadoCita estado);
+    List<Cita> findByEstadoOrderByFechaHoraAsc(EstadoCita estado);
     
-    List<Cita> findByFechaHoraBetween(LocalDateTime inicio, LocalDateTime fin);
+    List<Cita> findByFechaHoraBetweenOrderByFechaHoraAsc(LocalDateTime inicio, LocalDateTime fin);
     
-    List<Cita> findByFechaHoraBetweenAndEstado(LocalDateTime inicio, LocalDateTime fin, EstadoCita estado);
+    List<Cita> findByFechaHoraBetweenAndEstadoOrderByFechaHoraAsc(LocalDateTime inicio, LocalDateTime fin, EstadoCita estado);
     
-    @Query("SELECT c FROM Cita c WHERE c.estado = :estado AND (LOWER(CONCAT(c.empleado.nombres, ' ', c.empleado.apellidoPaterno, ' ', c.empleado.apellidoMaterno)) LIKE LOWER(CONCAT('%', :curp_nombre, '%')) OR c.empleado.curp = :curp_nombre)")
+    @Query("SELECT c FROM Cita c WHERE c.estado = :estado AND (LOWER(CONCAT(c.empleado.nombres, ' ', c.empleado.apellidoPaterno, ' ', c.empleado.apellidoMaterno)) LIKE LOWER(CONCAT('%', :curp_nombre, '%')) OR c.empleado.curp = :curp_nombre) ORDER BY c.fechaHora ASC")
     List<Cita> findByNombreOrCurpPendiente(@Param("curp_nombre") String nombreCurp, @Param("estado") EstadoCita estado);
 }

@@ -40,6 +40,8 @@ public class DetallesCitaController implements Initializable {
 
     private final ClienteApi cliente = new ClienteApi();
 
+    private PantallaCitasController controller;
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {}
 
@@ -125,7 +127,12 @@ public class DetallesCitaController implements Initializable {
             if (lblPaciente.getScene() != null && lblPaciente.getScene().getWindow() != null) {
                 Stage stage = (Stage) lblPaciente.getScene().getWindow();
                 stage.close();
+                controller.cargarCitasPendientes();
             }
         });
+    }
+    
+    public void setObserver(PantallaCitasController controller) {
+        this.controller = controller;
     }
 }

@@ -1,10 +1,14 @@
 package servicios;
 
+import entidades.Empleado;
+import entidades.Enfermero;
 import repositorios.EnfermeroRepository;
 import repositorios.UsuarioRepository;
 import entidades.Usuario;
+import exception.UsuarioException;
 import interfaces.IServicioUsuarios;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 import response.UsuarioResponse;
@@ -12,6 +16,7 @@ import response.UsuarioResponse;
 /**
  *
  * @author isaac
+ * @author Leonardo Flores Leyva
  */
 @Service
 @Validated
@@ -31,26 +36,25 @@ public class ServicioUsuarios implements IServicioUsuarios {
      */
     @Override
     public UsuarioResponse login(String email, String password) {
-    // 1. Buscamos al usuario
+        
         Usuario usuario = usuarioRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                .orElseThrow(() -> new UsuarioException("Usuario no encontrado", HttpStatus.BAD_REQUEST, "400"));
 
-        // 2. Validamos contraseña
         if (!usuario.getPassword().equals(password)) {
-            throw new RuntimeException("Contraseña incorrecta");
+            throw new UsuarioException("Contraseña incorrecta", HttpStatus.BAD_REQUEST, "400");
         }
 
-        // 3. REQUISITO NUEVO: ¿Es enfermero?
-        // Buscamos en la tabla de enfermeros usando el ID del empleado vinculado al usuario
-        boolean esEnfermero = enfermeroRepository.existsByEmpleadoIdEmpleado(usuario.getEmpleado().getId());
+        Empleado empleado = usuario.getEmpleado();
+        
+        Enfermero enfermero = enfermeroRepository.findByEmpleadoIdEmpleado(empleado.getId()).orElse(null);
 
-        if (!esEnfermero) {
+        if (enfermero == null) {
             // Ética profesional: Acceso denegado por falta de privilegios
-            throw new RuntimeException("Acceso denegado: Solo el personal de enfermería puede iniciar sesión.");
+            throw new UsuarioException("Acceso denegado: Solo el personal de enfermería puede iniciar sesión.", HttpStatus.BAD_REQUEST, "400");
         }
 
         // 4. Si todo es correcto, devolvemos el DTO
-        String nombreCompleto = usuario.getEmpleado().getNombres() + " " + usuario.getEmpleado().getApellidoPaterno();
-        return new UsuarioResponse(nombreCompleto, usuario.getEmail());
+        String nombreCompleto = empleado.getNombres() + " " + empleado.getApellidoPaterno();
+        return new UsuarioResponse(enfermero.getId(), nombreCompleto, usuario.getEmail());
     }
 }

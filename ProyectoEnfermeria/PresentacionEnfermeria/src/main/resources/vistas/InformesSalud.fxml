@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="panelInformes" prefWidth="885.0" spacing="20.0" style="-fx-fill-width: true;" styleClass="report-container" stylesheets="@../styles/InformesSalud.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.InformesSaludController">
+<VBox fx:id="panelInformes" prefHeight="640.0" prefWidth="960.0" spacing="20.0" style="-fx-fill-width: true;" styleClass="report-container" stylesheets="@../styles/InformesSalud.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.InformesSaludController">
     <children>
         <VBox alignment="CENTER_LEFT" spacing="5.0" style="-fx-alignment: center-left; -fx-padding: 20;" styleClass="titulo" VBox.vgrow="NEVER">
             <children>

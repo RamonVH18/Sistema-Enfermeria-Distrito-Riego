@@ -249,7 +249,7 @@ public class ServicioCitas implements IServicioCitas {
     public List<CitaPendienteResponse> obtenerCitasPendientes() {
         List<CitaPendienteResponse> citasPendientes = new ArrayList<>();
 
-        List<Cita> citasEncontradas = citaRepository.findByEstado(EstadoCita.PENDIENTE);
+        List<Cita> citasEncontradas = citaRepository.findByEstadoOrderByFechaHoraAsc(EstadoCita.PENDIENTE);
         if (!citasEncontradas.isEmpty()) {
             citasPendientes = CitaMapper.toCitaPendienteList(citasEncontradas);
         }
@@ -276,7 +276,7 @@ public class ServicioCitas implements IServicioCitas {
             LocalDateTime inicio = LocalDateTime.of(fecha, LocalTime.of(0, 0, 0));
             LocalDateTime fin = LocalDateTime.of(fecha, LocalTime.of(23, 59, 59));
 
-            List<Cita> citas = citaRepository.findByFechaHoraBetweenAndEstado(inicio, fin, EstadoCita.PENDIENTE);
+            List<Cita> citas = citaRepository.findByFechaHoraBetweenAndEstadoOrderByFechaHoraAsc(inicio, fin, EstadoCita.PENDIENTE);
 
             if (citas != null && !citas.isEmpty()) {
                 citasPendientes = CitaMapper.toCitaPendienteList(citas);

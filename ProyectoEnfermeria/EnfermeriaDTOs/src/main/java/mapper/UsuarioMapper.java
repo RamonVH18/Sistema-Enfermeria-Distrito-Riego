@@ -15,6 +15,7 @@ public class UsuarioMapper {
         Empleado e = u.getEmpleado();
 
         return new UsuarioResponse(
+                e.getId(),
                 e.getNombres()
                 + " " + e.getApellidoPaterno()
                 + " " + e.getApellidoMaterno(),

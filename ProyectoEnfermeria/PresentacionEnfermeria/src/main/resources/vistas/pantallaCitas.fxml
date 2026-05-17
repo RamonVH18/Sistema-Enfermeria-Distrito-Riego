@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<HBox id="citasMainCointaner" fx:id="root" prefHeight="768.0" prefWidth="1024.0" styleClass="main-root" stylesheets="@../styles/pantallaCitas.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.PantallaCitasController">
+<HBox id="citasMainCointaner" fx:id="root" prefHeight="640.0" prefWidth="960.0" styleClass="main-root" stylesheets="@../styles/pantallaCitas.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.PantallaCitasController">
     <StackPane fx:id="contentArea" styleClass="content-area" HBox.hgrow="ALWAYS">
         
         <HBox fx:id="citasMainContainer" alignment="CENTER" spacing="20.0">

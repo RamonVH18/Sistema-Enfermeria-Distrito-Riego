@@ -2,9 +2,6 @@ package controladores;
 
 import clienteApi.ClienteApi;
 import java.io.IOException;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
-import response.EmpleadoHistoricoResponse;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -14,10 +11,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import java.net.URL;
-import java.time.LocalDate;
-import java.time.Period;
 import java.util.ResourceBundle;
-import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXMLLoader;
@@ -26,7 +20,6 @@ import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import response.DatosEmpleadoResponse;
-import response.ExpedienteResponse;
 
 public class HistorialPacienteController implements Initializable {
 
@@ -141,7 +134,6 @@ public class HistorialPacienteController implements Initializable {
 
         } catch (IOException e) {
             System.err.println("Error al abrir la ventana: " + e.getMessage());
-            e.printStackTrace();
         }
     }
 
@@ -151,8 +143,6 @@ public class HistorialPacienteController implements Initializable {
         if (seleccionado == null) {
             return;
         }
-
         abrirVentanaExpediente(seleccionado);
     }
-
 }

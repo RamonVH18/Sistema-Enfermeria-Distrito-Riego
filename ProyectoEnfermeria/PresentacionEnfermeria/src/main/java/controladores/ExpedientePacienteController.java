@@ -1,21 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controladores;
 
 import clienteApi.ClienteApi;
 import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 import javafx.application.Platform;
 import javafx.scene.control.Button;
-import javafx.scene.control.TitledPane;
-import response.EmpleadoHistoricoResponse;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -25,7 +18,6 @@ import javafx.scene.layout.StackPane;
 import response.AtributoFisicoResponse;
 import response.DatosEmpleadoResponse;
 import response.DetalleResponse;
-import response.EmpleadoHistoricoResponse;
 import response.ExpedienteResponse;
 
 /**
@@ -54,8 +46,7 @@ public class ExpedientePacienteController implements Initializable {
     private final ClienteApi clienteApi = new ClienteApi();
 
     @Override
-    public void initialize(URL url, ResourceBundle rb) {
-    }
+    public void initialize(URL url, ResourceBundle rb) {}
 
     public void initializeData(DatosEmpleadoResponse empleado) {
         this.empleadoActivo = empleado;
@@ -89,17 +80,10 @@ public class ExpedientePacienteController implements Initializable {
 
     private void cargarContenido(String url) {
         switch (url) {
-            case "SignosVitales.fxml" -> {
-                cargarSignosVitales();
-            }
-            case "Antecedentes.fxml" -> {
-                cargarAntecedentes();
-            }
-            case "Atributos.fxml" -> {
-                cargarAtributos();
-            }
-            default ->
-                throw new AssertionError();
+            case "SignosVitales.fxml" -> {cargarSignosVitales();}
+            case "Antecedentes.fxml" -> {cargarAntecedentes();}
+            case "Atributos.fxml" -> {cargarAtributos();}
+            default -> throw new AssertionError();
         }
     }
 
@@ -288,5 +272,4 @@ public class ExpedientePacienteController implements Initializable {
     private String obtenerValorSeguro(String valor, String fallback) {
         return (valor == null || valor.trim().isEmpty()) ? fallback : valor.trim();
     }
-
 }

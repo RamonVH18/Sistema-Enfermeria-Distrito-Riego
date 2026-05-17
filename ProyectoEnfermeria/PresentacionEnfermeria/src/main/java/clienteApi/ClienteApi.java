@@ -22,6 +22,7 @@ import java.util.concurrent.CompletableFuture;
 import request.AgregarExpedienteRequest;
 import request.CrearCitaRequest;
 import request.IniciarSesionRequest;
+import request.ReagendarCitaRequest;
 import response.AgregarExpedienteResponse;
 import response.AtributoFisicoResponse;
 import response.CitaPendienteResponse;
@@ -30,6 +31,7 @@ import response.DatosEmpleadoResponse;
 import response.DetalleResponse;
 import response.EmpleadoOptionResponse;
 import response.ExpedienteConfigResponse;
+import response.ReagendarCitaResponse;
 import response.UsuarioResponse;
 import response.SignosVitalesResponse;
 
@@ -41,7 +43,7 @@ public class ClienteApi {
 
     private HttpClient client = HttpClient.newHttpClient();
     private final String BASE_URL = "http://localhost:8080/enfermeriaDR";
-    private ObjectMapper mapper;
+    private final ObjectMapper mapper;
 
     public ClienteApi() {
         this.client = HttpClient.newBuilder()
@@ -96,6 +98,20 @@ public class ClienteApi {
         }
     }
 
+    public CompletableFuture<ReagendarCitaResponse> reagendarCita(ReagendarCitaRequest requestData) {
+        try {
+            String json = mapper.writeValueAsString(requestData);
+            HttpRequest request = HttpRequest.newBuilder()
+                    .uri(URI.create(BASE_URL + "/citas/actualizar"))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(json))
+                    .build();
+            return handleResponse(client.sendAsync(request, HttpResponse.BodyHandlers.ofString()), ReagendarCitaResponse.class);
+        } catch (JsonProcessingException e) {
+            return CompletableFuture.failedFuture(e);
+        }
+    }
+    
     public CompletableFuture<List<CitaPendienteResponse>> obtenerCitasPendientes() {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/citas?estado=PENDIENTE"))

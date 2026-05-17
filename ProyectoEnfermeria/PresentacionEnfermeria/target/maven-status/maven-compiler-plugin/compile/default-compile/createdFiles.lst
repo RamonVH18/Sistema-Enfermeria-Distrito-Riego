@@ -1,12 +1,10 @@
 com\mycompany\presentacionenfermeria\PrimaryController.class
 controladores\HistorialPacienteController.class
 clienteApi\ClienteApi$5.class
-injector\ClienteApiInjector.class
 clienteApi\ClienteApi$2.class
 controladores\MenuPrincipalController.class
 clienteApi\ClienteApi.class
 response\EmpleadoOptionResponse.class
-contratos\IClienteApi.class
 request\CrearCitaRequest.class
 utilerias\RegistroAgudezaVisual.class
 response\UsuarioResponse.class
@@ -20,7 +18,6 @@ controladores\RegistrarExpedienteController.class
 response\AtributoFisicoResponse.class
 response\DetalleResponse.class
 clienteApi\ClienteApi$6.class
-clienteApi\ClienteApiTemporal.class
 controladores\AgendarCitaController.class
 request\AntecedentesRequest.class
 controladores\RegistroAntecedentesController.class
@@ -35,7 +32,6 @@ com\mycompany\presentacionenfermeria\App.class
 utilerias\HorarioEnfermero.class
 controladores\RegistroAntecedentesController$1.class
 controladores\ReagendarCitaController.class
-utilerias\ParentAware.class
 controladores\InformesSaludController.class
 clienteApi\ClienteApi$3.class
 controladores\DetallesCitaController.class
@@ -46,10 +42,10 @@ com\mycompany\presentacionenfermeria\Main.class
 utilerias\RegistroAtributo.class
 com\mycompany\presentacionenfermeria\SecondaryController.class
 clienteApi\ClienteApi$1.class
+utilerias\User.class
 request\IniciarSesionRequest.class
 request\ReagendarCitaRequest.class
 request\AgregarExpedienteRequest.class
-controladores\AgendarCitaController$1.class
 response\ExpedienteResponse.class
 dtos\EmpleadoSinExpedienteDTO.class
 response\EmpleadoResponse.class

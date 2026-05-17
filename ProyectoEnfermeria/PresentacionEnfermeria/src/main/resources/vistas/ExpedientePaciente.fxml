@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
 
-<VBox prefHeight="800.0" prefWidth="900.0" spacing="20.0" styleClass="root" 
-      stylesheets="@ExpedientePaciente.css" xmlns="http://javafx.com/javafx/17" fx:controller="controladores.ExpedientePacienteController"
-      xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="800.0" prefWidth="900.0" spacing="20.0" styleClass="root" stylesheets="@ExpedientePaciente.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controladores.ExpedientePacienteController">
     
     <padding>
         <Insets bottom="30.0" left="40.0" right="40.0" top="30.0" />
@@ -20,12 +21,12 @@
 
     
     <!-- Tarjeta de Información Personal -->
-    <VBox spacing="15.0" styleClass="section-container">
-        <HBox alignment="CENTER_LEFT" spacing="15.0">
+    <VBox alignment="CENTER" spacing="15.0" styleClass="section-container">
+        <HBox alignment="CENTER_LEFT" spacing="15.0" VBox.vgrow="ALWAYS">
             <Label style="-fx-font-size: 30px;" text="👤" />
             <Label fx:id="lblNombre" style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Mario Alfredo Jimenez Valencia" />
         </HBox>
-        <HBox spacing="50.0">
+        <HBox alignment="CENTER_LEFT" spacing="50.0" VBox.vgrow="ALWAYS">
             <Label fx:id="lblTelefono" text="ID: EMP-4245" />
             <Label fx:id="lblDepartamento" text="Departamento: Manufactura" />
             <Label fx:id="lblEdad" text="Edad: 34" />
@@ -35,9 +36,9 @@
 
     <!-- Barra de Navegación -->
     <HBox alignment="CENTER" spacing="20.0" styleClass="tab-container">
-        <Button prefWidth="150" styleClass="nav-button-active" text="Signos Vitales" onAction="#abrirSignosVitales"/>
-        <Button prefWidth="150" styleClass="nav-button" text="Antecedentes Medicos" onAction="#abrirAntecedentes"/>
-        <Button prefWidth="150" styleClass="nav-button" text="Atributos Fisicos" onAction="#abrirAtributos"/>
+        <Button onAction="#abrirSignosVitales" prefWidth="150" styleClass="nav-button-active" text="Signos Vitales" />
+        <Button onAction="#abrirAntecedentes" prefWidth="150" styleClass="nav-button" text="Antecedentes Medicos" />
+        <Button onAction="#abrirAtributos" prefWidth="150" styleClass="nav-button" text="Atributos Fisicos" />
     </HBox>
     
     <StackPane fx:id="contentArea" VBox.vgrow="ALWAYS">
