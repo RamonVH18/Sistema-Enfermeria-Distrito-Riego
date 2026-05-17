@@ -15,7 +15,7 @@ public class AgregarExpedienteRequest {
     
     private Integer idEmpleado;
     private String nss;
-    private String TipoSangre;
+    private String tipoSangre;
     private List<AntecedentesRequest> antecedentes;
     private Map<String, AtributosFisicosRequest> atributos;
 
@@ -39,11 +39,11 @@ public class AgregarExpedienteRequest {
     }
 
     public String getTipoSangre() {
-        return TipoSangre;
+        return tipoSangre;
     }
 
     public void setTipoSangre(String TipoSangre) {
-        this.TipoSangre = TipoSangre;
+        this.tipoSangre = TipoSangre;
     }
 
     public List<AntecedentesRequest> getAntecedentes() {
@@ -65,7 +65,7 @@ public class AgregarExpedienteRequest {
     public AgregarExpedienteRequest(Integer idEmpleado, String nss, String TipoSangre, List<AntecedentesRequest> antecedentes, Map<String, AtributosFisicosRequest> atributos) {
         this.idEmpleado = idEmpleado;
         this.nss = nss;
-        this.TipoSangre = TipoSangre;
+        this.tipoSangre = TipoSangre;
         this.antecedentes = antecedentes;
         this.atributos = atributos;
     }

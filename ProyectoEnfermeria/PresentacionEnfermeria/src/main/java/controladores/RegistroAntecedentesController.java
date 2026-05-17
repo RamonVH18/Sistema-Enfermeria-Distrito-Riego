@@ -15,6 +15,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
@@ -138,8 +139,28 @@ public class RegistroAntecedentesController implements Initializable{
         agregarExpediente.setAntecedentes(listaAntecedentes);
         agregarExpediente.setNss(txtNss.getText());
         agregarExpediente.setTipoSangre(cbTipoSangre.getValue());
+        if (cbEmpleado.getValue() == null) {
+            mostrarAlerta("ERROR", "Debe seleccionar a un paciente antes de continuar", Alert.AlertType.ERROR);
+            return null;
+        }
         agregarExpediente.setIdEmpleado(cbEmpleado.getValue().getIdEmpleado());
         return agregarExpediente;
     }
     
+    /**
+     * Metodo Auxiliar para mostrar una ventana
+     *
+     * @param titulo
+     * @param mensaje
+     * @param tipo
+     */
+    private void mostrarAlerta(String titulo, String mensaje, Alert.AlertType tipo) {
+        Platform.runLater(() -> {
+            Alert alerta = new Alert(tipo);
+            alerta.setTitle(titulo);
+            alerta.setHeaderText(null);
+            alerta.setContentText(mensaje);
+            alerta.showAndWait();
+        });
+    }
 }

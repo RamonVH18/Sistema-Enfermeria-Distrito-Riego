@@ -34,6 +34,9 @@ public class SesionExpedientes {
     
     public AgregarExpedienteRequest construirExpediente (Map<String, AtributosFisicosRequest> atributos) {
         AgregarExpedienteRequest agregarExpediente = antecedentes.obtenerDatos();
+        if (agregarExpediente == null) {
+            return null;
+        }
         agregarExpediente.setAtributos(atributos);
         return agregarExpediente;
     }

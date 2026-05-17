@@ -46,6 +46,7 @@ public class AgudezaVisual {
             o.setVisionCromatica(m.get("vision_cromatica"));
             o.setLentes(m.get("lentes"));
             o.setTipo(c.equals("ojo_derecho") ? "derecho" : "izquierdo");
+            ojos.add(o);
         }
         String nota = (String) map.get("nota");
         return new AgudezaVisual(ojos, nota);

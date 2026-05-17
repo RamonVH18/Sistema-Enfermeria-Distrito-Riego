@@ -8,6 +8,7 @@ clienteApi\ClienteApi.class
 response\EmpleadoOptionResponse.class
 contratos\IClienteApi.class
 request\CrearCitaRequest.class
+utilerias\RegistroAgudezaVisual.class
 response\UsuarioResponse.class
 response\ExpedienteConfigResponse.class
 response\ReagendarCitaResponse.class
@@ -52,5 +53,6 @@ controladores\AgendarCitaController$1.class
 response\ExpedienteResponse.class
 dtos\EmpleadoSinExpedienteDTO.class
 response\EmpleadoResponse.class
+utilerias\TablaAgudezaVisual.class
 utilerias\Utils.class
 clienteApi\ClienteApi$4.class

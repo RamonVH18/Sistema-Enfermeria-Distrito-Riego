@@ -90,10 +90,10 @@ public class TablaRegistro extends VBox {
                     : r.anormalProperty().get() ? "ANORMAL" : "SIN_EVALUAR";
             Map<String, String> detalles = new HashMap<>();
             detalles.put("estado", estado);
-            detalles.put("nota", r.notaProperty().get());
-            mapa.put(r.componenteProperty().get(), detalles);
+            detalles.put("nota", r.notaProperty().getValue());
+            mapa.put(r.componenteProperty().getValue(), detalles);
         }
-        mapa.put("tipo", lblTitulo);
+        mapa.put("tipo", lblTitulo.getText());
 
     }
     

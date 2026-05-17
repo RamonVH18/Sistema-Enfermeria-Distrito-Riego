@@ -192,7 +192,7 @@ public class ExpedientePacienteController implements Initializable {
             return "Sin datos";
         }
         Map<String, Object> map = atributo.getPropiedades();
-        
+
         if (map == null) {
             return "Sin propiedades registradas";
         }
@@ -203,15 +203,28 @@ public class ExpedientePacienteController implements Initializable {
         map.forEach((nombre, datos) -> {
             if (!"tipo".equals(nombre) && datos instanceof Map) {
                 Map<String, String> valores = (Map<String, String>) datos;
-                String estado = valores.getOrDefault("estado", "N/A");
-                String nota = valores.getOrDefault("nota", "");
 
-                sb.append("• ").append(nombre).append(": ")
-                        .append(estado);
+                // 1. Limpiamos los valores. Si vienen null o no existen, aseguramos un fallback seguro.
+                String estado = valores.get("estado");
+                if (estado == null || estado.trim().isEmpty()) {
+                    estado = "Sin datos";
+                }
 
+                String nota = valores.get("nota");
+                if (nota == null) {
+                    nota = ""; // La dejamos vacía internamente para manejarla fácil abajo
+                } else {
+                    nota = nota.trim();
+                }
+
+                // 2. Construimos el String de forma segura
+                sb.append("• ").append(nombre).append(": ").append(estado);
+
+                // Si la nota tiene contenido real, se agrega entre paréntesis
                 if (!nota.isEmpty()) {
                     sb.append(" (").append(nota).append(")");
                 }
+
                 sb.append("\n");
             }
         });
@@ -222,17 +235,58 @@ public class ExpedientePacienteController implements Initializable {
     private String procesarAgudezaVisual(AtributoFisicoResponse atributo) {
         StringBuilder sb = new StringBuilder();
         Map<String, Object> prop = atributo.getPropiedades();
-        // Aquí accedes directamente a las llaves que ya conoces de tu JSON
-        Map<String, String> od = (Map<String, String>) prop.get("ojo_derecho");
-        Map<String, String> oi = (Map<String, String>) prop.get("ojo_izquierdo");
 
-        sb.append("Ojo Derecho:\n Lentes: ").append(od.get("lentes"))
-                .append(", Cromática: ").append(od.get("vision_cromatica"))
-                .append("\nOjo Izquierdo:\n Lentes: ").append(oi.get("lentes"))
-                .append(", Cromática: ").append(oi.get("vision_cromatica"))
-                .append("\nNota: ").append(prop.get("nota"));
+        if (prop == null) {
+            return "Agudeza Visual: Sin datos registrados.\n";
+        }
+
+        // 1. Extraer y procesar Ojo Derecho de forma segura
+        Map<String, String> od = (Map<String, String>) prop.get("ojo_derecho");
+        String lentesOD = "Sin datos";
+        String cromaticaOD = "Sin datos";
+        String campoOD = "Sin datos"; // Por si quieres agregar Campo Visual que estaba en la UI
+
+        if (od != null) {
+            lentesOD = obtenerValorSeguro(od.get("lentes"), "Sin datos");
+            cromaticaOD = obtenerValorSeguro(od.get("vision_cromatica"), "Sin datos");
+            campoOD = obtenerValorSeguro(od.get("campo_visual"), "Sin datos");
+        }
+
+        // 2. Extraer y procesar Ojo Izquierdo de forma segura
+        Map<String, String> oi = (Map<String, String>) prop.get("ojo_izquierdo");
+        String lentesOI = "Sin datos";
+        String cromaticaOI = "Sin datos";
+        String campoOI = "Sin datos";
+
+        if (oi != null) {
+            lentesOI = obtenerValorSeguro(oi.get("lentes"), "Sin datos");
+            cromaticaOI = obtenerValorSeguro(oi.get("vision_cromatica"), "Sin datos");
+            campoOI = obtenerValorSeguro(oi.get("campo_visual"), "Sin datos");
+        }
+
+        // 3. Extraer la Nota general del examen
+        String notaGeneral = obtenerValorSeguro((String) prop.get("nota"), "Ninguna");
+
+        // 4. Construir el reporte en texto plano
+        sb.append("• Ojo Derecho:\n")
+                .append("  - Lentes: ").append(lentesOD).append("\n")
+                .append("  - C. Visual: ").append(campoOD).append("\n")
+                .append("  - Cromática: ").append(cromaticaOD).append("\n")
+                .append("• Ojo Izquierdo:\n")
+                .append("  - Lentes: ").append(lentesOI).append("\n")
+                .append("  - C. Visual: ").append(campoOI).append("\n")
+                .append("  - Cromática: ").append(cromaticaOI).append("\n")
+                .append("• Observaciones: ").append(notaGeneral).append("\n");
 
         return sb.toString();
+    }
+
+    /**
+     * Método de soporte para limpiar cadenas y evitar NullPointerException. Si
+     * el valor es null o está vacío, devuelve el valor por defecto (fallback).
+     */
+    private String obtenerValorSeguro(String valor, String fallback) {
+        return (valor == null || valor.trim().isEmpty()) ? fallback : valor.trim();
     }
 
 }

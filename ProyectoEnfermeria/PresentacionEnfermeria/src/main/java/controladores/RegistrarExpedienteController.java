@@ -19,8 +19,10 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import request.AgregarExpedienteRequest;
 import request.AtributosFisicosRequest;
@@ -28,6 +30,7 @@ import response.AgregarExpedienteResponse;
 import response.ExpedienteConfigResponse;
 import utilerias.RegistroAtributo;
 import utilerias.SesionExpedientes;
+import utilerias.TablaAgudezaVisual;
 import utilerias.TablaRegistro;
 
 /**
@@ -39,6 +42,7 @@ public class RegistrarExpedienteController implements Initializable {
     @FXML
     private VBox contenedorExploracion;
 
+    private TablaAgudezaVisual tablaAgudezaVisual;
     private TablaRegistro tablaCabeza;
     private TablaRegistro tablaOjos;
     private TablaRegistro tablaBoca;
@@ -58,7 +62,8 @@ public class RegistrarExpedienteController implements Initializable {
 
     private Map<String, Integer> idAtributos;
     private Map<String, AtributosFisicosRequest> atributos;
-
+    
+    private final String KEY_AGUDEZA_VISUAL = "AGUDEZA_VISUAL";
     private final String KEY_CABEZA = "CABEZA";
     private final String KEY_OJOS = "OJOS";
     private final String KEY_BOCA = "BOCA";
@@ -73,6 +78,10 @@ public class RegistrarExpedienteController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        tablaAgudezaVisual = new TablaAgudezaVisual();
+        contenedorExploracion.getChildren().add(tablaAgudezaVisual);
+        
         tablaCabeza = new TablaRegistro(KEY_CABEZA, new String[]{"FORMA", "TAMAÑO", "PELO", "CARA"});
         contenedorExploracion.getChildren().add(tablaCabeza);
 
@@ -91,10 +100,10 @@ public class RegistrarExpedienteController implements Initializable {
         tablaAreaPrecordial = new TablaRegistro(KEY_AREA_PRECORDIAL, new String[]{"FORMA", "RUIDOS CARDIACOS", "CAMPOS PULMONARES"});
         contenedorExploracion.getChildren().add(tablaAreaPrecordial);
 
-        tablaAbdomen = new TablaRegistro(KEY_ABDOMEN, new String[]{"FORMA", "VISCEROMEGALIA", "HERNIAS"});
+        tablaAbdomen = new TablaRegistro(KEY_ABDOMEN, new String[]{"FORMA", "VISCEROMEGALIAS", "HERNIAS"});
         contenedorExploracion.getChildren().add(tablaAbdomen);
 
-        tablaColumnaVertebral = new TablaRegistro(KEY_COLUMNA_VERTEBRAL, new String[]{"INTEGRIDAD", "FORMA", "TONO MUSCULAR"});
+        tablaColumnaVertebral = new TablaRegistro(KEY_COLUMNA_VERTEBRAL, new String[]{"INTEGRIDAD", "FORMA", "TONO MUSCULAR", "SENSIBILIDAD", "FUERZA"});
         contenedorExploracion.getChildren().add(tablaColumnaVertebral);
 
         tablaLumbar = new TablaRegistro(KEY_LUMBAR, new String[]{"INTEGRIDAD", "FORMA", "TONO MUSCULAR", "SENSIBILIDAD", "FUERZA"});
@@ -106,7 +115,7 @@ public class RegistrarExpedienteController implements Initializable {
         tablaMiembrosPelvicos = new TablaRegistro(KEY_MIEMBROS_PELVICOS, new String[]{"INTEGRIDAD", "FORMA", "ARTICULACIONES", "TONO MUSCULAR", "REFLEJOS", "SENSIBILIDAD"});
         contenedorExploracion.getChildren().add(tablaMiembrosPelvicos);
         clienteApi = new ClienteApi();
-        
+
         clienteApi.obtenerInfoConfiguracionExpediente().thenAccept(info -> {
             config = info;
             idAtributos = info.getAtributos();
@@ -121,7 +130,8 @@ public class RegistrarExpedienteController implements Initializable {
 
     @FXML
     private void guardarExpediente() {
-
+        
+        tablaAgudezaVisual.crearMapa();
         tablaCabeza.crearMapa();
         tablaOjos.crearMapa();
         tablaBoca.crearMapa();
@@ -135,6 +145,7 @@ public class RegistrarExpedienteController implements Initializable {
         tablaMiembrosPelvicos.crearMapa();
 
         // Ahora llenamos el mapa de atributos usando las constantes
+        atributos.put(KEY_AGUDEZA_VISUAL, new AtributosFisicosRequest(idAtributos.get(KEY_AGUDEZA_VISUAL), tablaAgudezaVisual.getMapa()));
         atributos.put(KEY_CABEZA, new AtributosFisicosRequest(idAtributos.get(KEY_CABEZA), tablaCabeza.getMapa()));
         atributos.put(KEY_OJOS, new AtributosFisicosRequest(idAtributos.get(KEY_OJOS), tablaOjos.getMapa()));
         atributos.put(KEY_BOCA, new AtributosFisicosRequest(idAtributos.get(KEY_BOCA), tablaBoca.getMapa()));
@@ -146,10 +157,66 @@ public class RegistrarExpedienteController implements Initializable {
         atributos.put(KEY_LUMBAR, new AtributosFisicosRequest(idAtributos.get(KEY_LUMBAR), tablaLumbar.getMapa()));
         atributos.put(KEY_MIEMBROS_TORACICOS, new AtributosFisicosRequest(idAtributos.get(KEY_MIEMBROS_TORACICOS), tablaMiembrosToracicos.getMapa()));
         atributos.put(KEY_MIEMBROS_PELVICOS, new AtributosFisicosRequest(idAtributos.get(KEY_MIEMBROS_PELVICOS), tablaMiembrosPelvicos.getMapa()));
-        
+
         AgregarExpedienteRequest agregarExpediente = sesion.construirExpediente(atributos);
-        clienteApi.agregarExpedienteEmpleado(agregarExpediente);
-    
+        if (validarRequestAgregar(agregarExpediente)) {
+            clienteApi.agregarExpedienteEmpleado(agregarExpediente)
+                    .thenAccept(response -> {
+                        mostrarAlerta("EXITO", "Se registro el expediente correctamente", Alert.AlertType.CONFIRMATION);
+                    })
+                    .exceptionally(ex -> {
+                        mostrarAlerta("ERROR", "No se pudo guardar el expediente" + ex.getCause().getMessage(), Alert.AlertType.ERROR);
+                        return null;
+                    });
+            cerrarVentana();
+        }
+
     }
 
+    private boolean validarRequestAgregar(AgregarExpedienteRequest agregarExpediente) {
+        if (agregarExpediente == null) {
+            return false;
+        }
+        String nss = agregarExpediente.getNss();
+        String tipoSangre = agregarExpediente.getTipoSangre();
+        if (nss == null || nss.isBlank()) {
+            mostrarAlerta("ERROR", "Debe llenar el espacio del NSS", Alert.AlertType.ERROR);
+            return false;
+        }
+        if (tipoSangre == null || tipoSangre.isBlank()) {
+            mostrarAlerta("ERROR", "Debe selecionar un tipo de sangre.", Alert.AlertType.ERROR);
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Metodo Auxiliar para cerrar una ventana
+     */
+    private void cerrarVentana() {
+        Platform.runLater(() -> {
+            if (contenedorExploracion.getScene() != null && contenedorExploracion.getScene().getWindow() != null) {
+                Stage stage = (Stage) contenedorExploracion.getScene().getWindow();
+                stage.close();
+            }
+        });
+    }
+
+    /**
+     * Metodo Auxiliar para mostrar una ventana
+     *
+     * @param titulo
+     * @param mensaje
+     * @param tipo
+     */
+    private void mostrarAlerta(String titulo, String mensaje, Alert.AlertType tipo) {
+        Platform.runLater(() -> {
+            Alert alerta = new Alert(tipo);
+            alerta.setTitle(titulo);
+            alerta.setHeaderText(null);
+            alerta.setContentText(mensaje);
+            alerta.showAndWait();
+        });
+    }
 }

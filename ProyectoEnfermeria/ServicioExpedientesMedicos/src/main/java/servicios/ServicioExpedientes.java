@@ -69,14 +69,28 @@ public class ServicioExpedientes implements IServicioExpedientes {
 
     @Override
     public AgregarExpedienteResponse agregarExpedienteEmpleado(AgregarExpedienteRequest exp) {
-        List<AntecedentesRequest> antecedentes = exp.getAntecedentes();
-        Map<String, AtributosFisicosRequest> atributos = exp.getAtributos();
+        // 1. Validaciones de Negocio Primarias
+        if (expedientesRepository.existsByNumeroSeguridadSocial(exp.getNss())) {
+            throw new ExpedientesException("El NSS '" + exp.getNss() + "' ya está asignado a otro expediente.", HttpStatus.CONFLICT, "409");
+        }
+
+        // También sería bueno verificar si el empleado ya tiene un expediente activo
+        if (expedientesRepository.existsByEmpleadoId(exp.getIdEmpleado())) {
+            throw new ExpedientesException(
+                    "El empleado con ID " + exp.getIdEmpleado() + " ya cuenta con un expediente médico.",
+                    HttpStatus.CONFLICT,
+                    "409"
+            );
+        }
+
         Empleado empleado = empleadoRepository.getReferenceById(exp.getIdEmpleado());
         ExpedienteMedico expediente = new ExpedienteMedico(
                 TipoSangre.desdeString(exp.getTipoSangre()),
                 exp.getNss(),
                 empleado
         );
+
+        List<AntecedentesRequest> antecedentes = exp.getAntecedentes();
         if (antecedentes != null) {
             for (AntecedentesRequest a : antecedentes) {
                 Detalle detalle = detalleRepository.getReferenceById(a.getIdDetalle());
@@ -85,7 +99,9 @@ public class ServicioExpedientes implements IServicioExpedientes {
                         new DetalleExtra(a.getDetalle(), detalle, expediente));
             }
         }
-        if (antecedentes != null) {
+
+        Map<String, AtributosFisicosRequest> atributos = exp.getAtributos();
+        if (atributos != null) {
             for (AtributoFisico a : AtributoFisico.values()) {
                 AtributosFisicosRequest atributo = atributos.get(a.name());
                 if (atributo == null) {
@@ -122,8 +138,10 @@ public class ServicioExpedientes implements IServicioExpedientes {
     }
 
     @Override
-    public Map<String, List<AntecedenteResponse>> obtenerAntecedentesEmpleado(Integer idExpediente) {
-        List<DetalleExtra> detalles = detalleExtraRepository.findByExpedienteYCategoria(idExpediente, CategoriaDetalle.ANTECEDENTE);
+    public Map<String, List<AntecedenteResponse>> obtenerAntecedentesEmpleado(Integer idEmpleado) {
+        
+        ExpedienteMedico ex = expedientesRepository.findByEmpleadoId(idEmpleado);
+        List<DetalleExtra> detalles = detalleExtraRepository.findByExpedienteYCategoria(ex.getId(), CategoriaDetalle.ANTECEDENTE);
         if (detalles.isEmpty()) {
             throw new ExpedientesException("No se encontraron detalles medicos.", HttpStatus.BAD_REQUEST, "400");
         }
@@ -131,8 +149,9 @@ public class ServicioExpedientes implements IServicioExpedientes {
     }
 
     @Override
-    public Map<String, AtributoFisicoResponse> obtenerAtributosFisicosEmpleados(Integer idExpediente) {
-        List<DetalleExtra> detalles = detalleExtraRepository.findByExpedienteYCategoria(idExpediente, CategoriaDetalle.ATRIBUTO_FISICO);
+    public Map<String, AtributoFisicoResponse> obtenerAtributosFisicosEmpleados(Integer idEmpleado) {
+        ExpedienteMedico ex = expedientesRepository.findByEmpleadoId(idEmpleado);
+        List<DetalleExtra> detalles = detalleExtraRepository.findByExpedienteYCategoria(ex.getId(), CategoriaDetalle.ATRIBUTO_FISICO);
         if (detalles.isEmpty()) {
             throw new ExpedientesException("No se encontraron detalles medicos.", HttpStatus.BAD_REQUEST, "400");
         }
@@ -155,17 +174,17 @@ public class ServicioExpedientes implements IServicioExpedientes {
         for (Detalle d : atributos) {
             atr.put(d.getNombreDetalle(), d.getId());
         }
-        
+
         List<String> tiposSangre = new ArrayList<>();
         for (TipoSangre t : TipoSangre.values()) {
             tiposSangre.add(t.getValor());
         }
-        
+
         List<EmpleadoSinExpedienteDTO> empleadosSinExpediente = new ArrayList<>();
         for (Empleado e : empleadoRepository.findEmpleadosSinExpediente()) {
             empleadosSinExpediente.add(new EmpleadoSinExpedienteDTO(e.getId(), e.getNombreCompleto()));
         }
-        
+
         return new ExpedienteConfigResponse(empleadosSinExpediente, ant, atr, tiposSangre);
     }
 
