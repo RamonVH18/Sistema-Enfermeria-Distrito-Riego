@@ -13,8 +13,10 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import utilerias.User;
 
 /**
  * FXML Controller class
@@ -27,6 +29,9 @@ public class MenuPrincipalController implements Initializable {
     @FXML
     private StackPane mainLayout;
     
+    @FXML
+    private Label lblNombreEnfermero;
+    
     private final Map<String, Node> pantallas = new HashMap<>();
 
     /**
@@ -35,11 +40,11 @@ public class MenuPrincipalController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         try {
-            cargarPantalla("MenuPrincipal", "/vistas/panelPrincipal.fxml");
+            lblNombreEnfermero.setText(User.getNombre());
             cargarPantalla("PantallaCitas", "/vistas/pantallaCitas.fxml");
             cargarPantalla("HistorialPacientes", "/vistas/HistorialPacientes.fxml");
             cargarPantalla("InformesSalud", "/vistas/InformesSalud.fxml");
-            mostrarPantalla("MenuPrincipal", "/styles/menuprincipal.css");
+            mostrarPantalla("PantallaCitas", "/styles/pantallaCitas.css");
         } catch (IOException e) {
             System.err.println("Error al cargar el menú principal: " + e.getMessage());
         }
@@ -49,6 +54,7 @@ public class MenuPrincipalController implements Initializable {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(ruta));
         Node pantalla = loader.load();
         pantalla.setVisible(false);
+        pantalla.setManaged(false);
         pantallas.put(nombre, pantalla);
         mainLayout.getChildren().add(pantalla);
     }
@@ -57,21 +63,18 @@ public class MenuPrincipalController implements Initializable {
         Node nodo = pantallas.get(nombre);
         if (nodo == null) {return;}
 
-        // Limpiar estilos anteriores y aplicar el nuevo
-        nodo.getStyleClass().removeIf(s -> s.endsWith("-theme")); // Convención de nombres
-        if (estilo != null && !estilo.isEmpty()) {
-            nodo.getStyleClass().add(estilo + "-theme");
-        }
+        // Limpiar estilos anteriores...
+        nodo.getStyleClass().removeIf(s -> s.endsWith("-theme"));
 
-        // Lógica de visibilidad
-        pantallas.values().forEach(n -> n.setVisible(false));
+        // Lógica de visibilidad Y management
+        pantallas.values().forEach(n -> {
+            n.setVisible(false);
+            n.setManaged(false); // Deja de afectar el layout si está oculto
+        });
+
         nodo.setVisible(true);
+        nodo.setManaged(true); // Vuelve a calcular su layout al mostrarse
         nodo.toFront();
-    }
-
-    @FXML
-    private void mostrarPanelPrincipal() {
-        mostrarPantalla("MenuPrincipal", "/styles/menuprincipal.css");
     }
 
     @FXML
@@ -104,7 +107,7 @@ public class MenuPrincipalController implements Initializable {
             try {
                 Parent root = FXMLLoader.load(getClass().getResource("/vistas/IniciarSesion.fxml"));
                 Scene scene = new Scene(root);
-                scene.getStylesheets().add(getClass().getResource("/styles/menuprincipal.css").toExternalForm());
+                scene.getStylesheets().add(getClass().getResource("/styles/iniciarsesion.css").toExternalForm());
 
                 Stage stageMenu = (Stage) mainLayout.getScene().getWindow();
 

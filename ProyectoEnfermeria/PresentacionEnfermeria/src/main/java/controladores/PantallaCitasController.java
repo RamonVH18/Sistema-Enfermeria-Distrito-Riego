@@ -37,7 +37,7 @@ public class PantallaCitasController implements Initializable {
     @FXML
     private Label lblFechaSeleccionada;
 
-    private final int CITAS_POR_PAGINA = 6;
+    private final int CITAS_POR_PAGINA = 5;
 
     private List<CitaPendienteResponse> citasPendientes = new ArrayList<>();
     

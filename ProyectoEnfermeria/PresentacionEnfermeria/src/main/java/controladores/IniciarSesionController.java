@@ -59,6 +59,7 @@ public class IniciarSesionController {
                 if(id != null && id > 0){
                     // El id del enfermero es almacenado en una clase estática
                     User.setId(usuario.getIdUsuario());
+                    User.setNombre(usuario.getNombre());
                     // Se informa al usuario que ha iniciado sesión correctamente
                     mostrarAlerta("Éxito", "Bienvenido " + usuario.getNombre(), AlertType.INFORMATION);
                     // Se accede al sistema
