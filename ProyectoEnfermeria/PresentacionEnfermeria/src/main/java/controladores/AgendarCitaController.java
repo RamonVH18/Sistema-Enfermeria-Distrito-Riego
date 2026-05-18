@@ -6,19 +6,17 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
 import request.CrearCitaRequest;
 import response.EmpleadoOptionResponse;
 import utilerias.HorarioEnfermero;
@@ -26,7 +24,10 @@ import utilerias.User;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class AgendarCitaController implements Initializable {
     
@@ -35,10 +36,7 @@ public class AgendarCitaController implements Initializable {
     @FXML
     private TextField tfBusqueda;
     @FXML
-    private TableView<EmpleadoOptionResponse> tResultados;
-    @FXML
-    private TableColumn<EmpleadoOptionResponse, String> tColumna;
-    
+    private ComboBox<EmpleadoOptionResponse> cbPaciente;
     @FXML
     private ComboBox<LocalTime> cbHora;
     @FXML
@@ -59,14 +57,13 @@ public class AgendarCitaController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-
+        crearComboBox();
+        
         LocalTime hora = HORA_INICIO;
         while (hora.isBefore(HORA_FIN)) {
             cbHora.getItems().add(hora);
             hora = hora.plusMinutes(15);
         }
-        
-        tColumna.setCellValueFactory(empleado -> new SimpleStringProperty(empleado.getValue().getNombre()));
         
         tfBusqueda.textProperty().addListener((obs, oldVal, newVal) -> {
             String filtro = (newVal == null || newVal.trim().isEmpty()) ? "" : newVal;
@@ -77,6 +74,24 @@ public class AgendarCitaController implements Initializable {
     }
 
     /**
+     * Metodo para crear el combo box con los pacientes
+     */
+    private void crearComboBox() {
+        // Configuración del Converter para poder guardar el objeto en el comboBox y que solo se muestre el nombre.
+        cbPaciente.setConverter(new StringConverter<EmpleadoOptionResponse>() {
+            @Override
+            public String toString(EmpleadoOptionResponse e) {
+                return (e == null) ? "" : e.getNombre();
+            }
+
+            @Override
+            public EmpleadoOptionResponse fromString(String s) {
+                return cbPaciente.getItems().stream().filter(e -> e.getNombre().equals(s)).findFirst().orElse(null);
+            }
+        });
+    }
+    
+    /**
      * Metodo para actualizar la lista de empleados y meter dentro del combobos
      * a los pacientes
      *
@@ -85,8 +100,12 @@ public class AgendarCitaController implements Initializable {
     private void actualizarListaEmpleados(String filtro) {
         cliente.buscarEmpleadosPorFiltro(filtro).thenAccept(lista -> {
             Platform.runLater(() -> {
-                ObservableList<EmpleadoOptionResponse> resultados = FXCollections.observableArrayList(lista);
-                tResultados.setItems(resultados);
+                cbPaciente.getItems().setAll(lista);
+                if (!lista.isEmpty() && !filtro.isEmpty()) {
+                    cbPaciente.show();
+                } else if (filtro.isEmpty()) {
+                    cbPaciente.hide();
+                }
             });
         }).exceptionally(ex -> {
             cerrarVentana();
@@ -116,6 +135,13 @@ public class AgendarCitaController implements Initializable {
     }
 
     @FXML
+    private void enterCita(KeyEvent event){
+        if(event.getCode() == KeyCode.ENTER){
+            guardarCita();
+        }
+    }
+    
+    @FXML
     private void cancelar() { cerrarVentana(); }
 
     /**
@@ -125,7 +151,7 @@ public class AgendarCitaController implements Initializable {
      * @return
      */
     private boolean validarCita() {
-        if (tResultados.getSelectionModel().getSelectedItem() == null) {
+        if (cbPaciente.getSelectionModel().getSelectedItem() == null) {
             mostrarAlerta("Error", "Debe seleccionar un empleado para agendar una cita.", Alert.AlertType.ERROR);
             return false;
         }
@@ -146,7 +172,7 @@ public class AgendarCitaController implements Initializable {
      * @return
      */
     private CrearCitaRequest crearCita() {
-        EmpleadoOptionResponse seleccionado = tResultados.getSelectionModel().getSelectedItem();
+        EmpleadoOptionResponse seleccionado = cbPaciente.getSelectionModel().getSelectedItem();
         Integer idEmpleado = seleccionado.getIdEmpleado();
         LocalDateTime fechaCita = LocalDateTime.of(dpFechaCita.getValue(), cbHora.getValue());
         String motivo = txtDescripcion.getText();
@@ -158,8 +184,8 @@ public class AgendarCitaController implements Initializable {
      */
     private void cerrarVentana() {
         Platform.runLater(() -> {
-            if (tResultados.getScene() != null && tResultados.getScene().getWindow() != null) {
-                Stage stage = (Stage) tResultados.getScene().getWindow();
+            if (cbPaciente.getScene() != null && cbPaciente.getScene().getWindow() != null) {
+                Stage stage = (Stage) cbPaciente.getScene().getWindow();
                 stage.close();
             }
         });

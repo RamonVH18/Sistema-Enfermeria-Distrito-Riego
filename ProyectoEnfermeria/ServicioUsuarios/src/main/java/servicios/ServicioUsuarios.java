@@ -15,8 +15,10 @@ import response.UsuarioResponse;
 
 /**
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
  * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @Service
 @Validated
@@ -49,11 +51,9 @@ public class ServicioUsuarios implements IServicioUsuarios {
         Enfermero enfermero = enfermeroRepository.findByEmpleadoIdEmpleado(empleado.getId()).orElse(null);
 
         if (enfermero == null) {
-            // Ética profesional: Acceso denegado por falta de privilegios
             throw new UsuarioException("Acceso denegado: Solo el personal de enfermería puede iniciar sesión.", HttpStatus.BAD_REQUEST, "400");
         }
 
-        // 4. Si todo es correcto, devolvemos el DTO
         String nombreCompleto = empleado.getNombres() + " " + empleado.getApellidoPaterno();
         return new UsuarioResponse(enfermero.getId(), nombreCompleto, usuario.getEmail());
     }

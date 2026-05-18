@@ -145,7 +145,7 @@ public class ValidarCrearCitaRequestTest {
         // Omite las validaciones de negocio
         when(enfermeroRepository.findById(cita.getIdEnfermero())).thenReturn(Optional.of(enfermeroFicticio));
         when(empleadoRepository.findById(cita.getIdEmpleado())).thenReturn(Optional.of(empleadoFicticio));
-        when(citaRepository.findByFechaHora(cita.getFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(cita.getFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita(1, FECHA_HORA_IDEAL, EstadoCita.PENDIENTE, MOTIVO_IDEAL, empleadoFicticio, enfermeroFicticio));
         
     }

@@ -20,8 +20,10 @@ import java.util.Set;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
  * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @Entity
 @Table(name = "expedientes_medicos")

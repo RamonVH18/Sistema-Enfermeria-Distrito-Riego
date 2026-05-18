@@ -12,13 +12,15 @@ import org.springframework.stereotype.Repository;
 
 /**
  *
- * @author Ramon Valencia
- * @author Leonardo Flores Leyva - 252390
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @Repository
 public interface CitaRepository extends JpaRepository<Cita, Integer>{
     
-    Optional<Cita> findByFechaHora(LocalDateTime fechaHora);
+    Optional<Cita> findByFechaHoraAndEstado(LocalDateTime fechaHora, EstadoCita estado);
     
     List<Cita> findByEstadoOrderByFechaHoraAsc(EstadoCita estado);
     

@@ -7,7 +7,10 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @SpringBootApplication(
         scanBasePackages = {

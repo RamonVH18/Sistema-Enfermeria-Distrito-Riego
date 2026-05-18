@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package enums;
 
 import java.util.Arrays;
@@ -9,7 +5,10 @@ import java.util.List;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public enum AtributoFisico {
     AGUDEZA_VISUAL(Arrays.asList("ojo_derecho", "ojo_izquierdo")),
@@ -37,5 +36,4 @@ public enum AtributoFisico {
     public List<String> getCampos() {
         return campos;
     }
-
 }

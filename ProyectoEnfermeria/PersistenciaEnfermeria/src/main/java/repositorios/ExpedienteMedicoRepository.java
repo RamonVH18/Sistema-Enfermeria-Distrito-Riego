@@ -6,7 +6,10 @@ import org.springframework.data.jpa.repository.Query;
 
 /**
  *
+ * @author Rodrigo Tovar Vidal
  * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public interface ExpedienteMedicoRepository extends JpaRepository<ExpedienteMedico, Integer> {
     

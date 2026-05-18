@@ -5,7 +5,10 @@ import org.springframework.http.HttpStatus;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @Getter
 public abstract class BusinessException extends RuntimeException {

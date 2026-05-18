@@ -21,6 +21,13 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import response.DatosEmpleadoResponse;
 
+/**
+ * 
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
+ */
 public class HistorialPacienteController implements Initializable {
 
     @FXML

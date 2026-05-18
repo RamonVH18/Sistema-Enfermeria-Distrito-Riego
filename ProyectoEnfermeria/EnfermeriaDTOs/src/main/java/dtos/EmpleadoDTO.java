@@ -4,7 +4,10 @@ import java.time.LocalDate;
 
 /**
  * Empleado existente (sin citas).
- * @author Leonardo Flores Leyva - 252390
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class EmpleadoDTO {
     // Atributos de un empleado

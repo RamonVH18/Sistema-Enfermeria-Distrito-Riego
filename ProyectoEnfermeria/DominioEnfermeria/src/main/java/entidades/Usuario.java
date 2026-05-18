@@ -11,7 +11,10 @@ import jakarta.persistence.Table;
 
 /**
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @Entity
 @Table(name = "usuarios")

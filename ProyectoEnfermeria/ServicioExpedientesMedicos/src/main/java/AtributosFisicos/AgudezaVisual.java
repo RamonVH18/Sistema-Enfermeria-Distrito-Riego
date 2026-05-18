@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package AtributosFisicos;
 
 import enums.AtributoFisico;
@@ -17,7 +13,10 @@ import java.util.Map;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @XmlRootElement(name = "AgudezaVisual") // Nodo raíz
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -28,8 +27,7 @@ public class AgudezaVisual {
 
     private String nota;
 
-    public AgudezaVisual() {
-    }
+    public AgudezaVisual() {}
 
     public AgudezaVisual(List<OjoData> ojos, String nota) {
         this.ojos = ojos;
@@ -52,21 +50,13 @@ public class AgudezaVisual {
         return new AgudezaVisual(ojos, nota);
     }
 
-    public List<OjoData> getOjos() {
-        return ojos;
-    }
+    public List<OjoData> getOjos() {return ojos;}
 
-    public void setOjos(List<OjoData> ojos) {
-        this.ojos = ojos;
-    }
+    public void setOjos(List<OjoData> ojos) {this.ojos = ojos;}
 
-    public String getNota() {
-        return nota;
-    }
+    public String getNota() {return nota;}
 
-    public void setNota(String nota) {
-        this.nota = nota;
-    }
+    public void setNota(String nota) {this.nota = nota;}
 
     public Map<String, Object> toMap() {
         Map<String, Object> mapaPrincipal = new HashMap<>();
@@ -83,7 +73,6 @@ public class AgudezaVisual {
         mapaPrincipal.put("nota", this.nota);
         return mapaPrincipal;
     }
-
 }
 
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -98,8 +87,7 @@ class OjoData {
 
     private String visionCromatica;
 
-    public OjoData() {
-    }
+    public OjoData() {}
 
     public OjoData(String tipo, String lentes, String campoVisual, String visionCromatica) {
         this.tipo = tipo;
@@ -108,33 +96,19 @@ class OjoData {
         this.visionCromatica = visionCromatica;
     }
 
-    public String getTipo() {
-        return tipo;
-    }
+    public String getTipo() {return tipo;}
 
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
+    public void setTipo(String tipo) {this.tipo = tipo;}
 
-    public String getLentes() {
-        return lentes;
-    }
+    public String getLentes() {return lentes;}
 
-    public void setLentes(String lentes) {
-        this.lentes = lentes;
-    }
+    public void setLentes(String lentes) {this.lentes = lentes;}
 
-    public String getCampoVisual() {
-        return campoVisual;
-    }
+    public String getCampoVisual() {return campoVisual;}
 
-    public void setCampoVisual(String campoVisual) {
-        this.campoVisual = campoVisual;
-    }
+    public void setCampoVisual(String campoVisual) {this.campoVisual = campoVisual;}
 
-    public String getVisionCromatica() {
-        return visionCromatica;
-    }
+    public String getVisionCromatica() {return visionCromatica;}
 
     public void setVisionCromatica(String visionCromatica) {
         this.visionCromatica = visionCromatica;

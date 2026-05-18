@@ -7,15 +7,17 @@ import request.AtributosFisicosRequest;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class SesionExpedientes {
     
     private static SesionExpedientes sesion;
     private RegistroAntecedentesController antecedentes;
     
-    private SesionExpedientes() {
-    }
+    private SesionExpedientes() {}
     
     public static SesionExpedientes getInstance() {
         if (sesion == null) {

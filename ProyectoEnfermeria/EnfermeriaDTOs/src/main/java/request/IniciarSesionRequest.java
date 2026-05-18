@@ -4,7 +4,10 @@ import jakarta.validation.constraints.NotNull;
 
 /**
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class IniciarSesionRequest {
 
@@ -28,5 +31,4 @@ public class IniciarSesionRequest {
     public String getContrasena() {return contrasena;}
 
     public void setContrasena(String contrasena) {this.contrasena = contrasena;}
-
 }

@@ -11,6 +11,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.stage.Modality;
@@ -20,8 +21,10 @@ import utilerias.Utils;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
  * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class DetallesCitaController implements Initializable {
 
@@ -56,16 +59,24 @@ public class DetallesCitaController implements Initializable {
 
     @FXML
     private void cancelarCita() {
-        Integer idCita = cita.getIdCita();
-        cliente.cancelarCita(idCita).thenAccept(res -> {
-            mostrarAlerta("Exito", String.format("La cita con el id: %s fue cancelada exitosamente.", idCita), Alert.AlertType.INFORMATION);
-            cerrarVentana();
-        })
-                .exceptionally(ex -> {
-                    mostrarAlerta("Error de Conexion", "No se pudo cancelar la cita", Alert.AlertType.ERROR);
-                    return null;
-                });
-
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Cancelación de cita");
+        confirmacion.setHeaderText("Confirmación:");
+        confirmacion.setContentText("¿Está seguro de que desea cancelar la cita?");
+        
+        ButtonType respuesta = confirmacion.showAndWait().orElse(null);
+        
+        if(respuesta != null && respuesta == ButtonType.OK){
+            Integer idCita = cita.getIdCita();
+            cliente.cancelarCita(idCita).thenAccept(res -> {
+                mostrarAlerta("Exito", "La cita fue cancelada exitosamente.", Alert.AlertType.INFORMATION);
+                cerrarVentana();
+            })
+                    .exceptionally(ex -> {
+                        mostrarAlerta("Error de Conexion", "No se pudo cancelar la cita", Alert.AlertType.ERROR);
+                        return null;
+                    });
+        }
     }
 
     @FXML
@@ -75,8 +86,8 @@ public class DetallesCitaController implements Initializable {
             Parent root = loader.load();
             Scene scene = new Scene(root);
 
-            ReagendarCitaController controller = loader.getController();
-            controller.obtenerCita(cita.getIdCita(), cita.getFechaHora(), cita.getNombreEmpleado(), this);
+            ReagendarCitaController controllerFxml = loader.getController();
+            controllerFxml.obtenerCita(cita.getIdCita(), cita.getFechaHora(), cita.getNombreEmpleado(), this);
 
             scene.getStylesheets().add(getClass().getResource("/styles/reagendar.css").toExternalForm());
 
@@ -94,15 +105,25 @@ public class DetallesCitaController implements Initializable {
 
     @FXML
     private void marcarAsistencia() {
-        Integer idCita = cita.getIdCita();
-        cliente.completarCita(idCita).thenAccept(res -> {
-            mostrarAlerta("Exito", String.format("La cita con el id: %s fue acompletada exitosamente.", idCita), Alert.AlertType.INFORMATION);
-            cerrarVentana();
-        })
-                .exceptionally(ex -> {
-                    mostrarAlerta("Error de Conexion", "No se pudo  confirmar la cita", Alert.AlertType.ERROR);
-                    return null;
-                });
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar asistencia");
+        confirmacion.setHeaderText("Confirmación:");
+        confirmacion.setContentText("¿Está seguro de que desea confirmar la asistencia de la cita?");
+        
+        
+        ButtonType respuesta = confirmacion.showAndWait().orElse(null);
+        
+        if(respuesta != null && respuesta == ButtonType.OK){
+            Integer idCita = cita.getIdCita();
+            cliente.completarCita(idCita).thenAccept(res -> {
+                mostrarAlerta("Exito", "La cita fue confirmada exitosamente.", Alert.AlertType.INFORMATION);
+                cerrarVentana();
+            })
+                    .exceptionally(ex -> {
+                        mostrarAlerta("Error de Conexion", "No se pudo confirmar la cita", Alert.AlertType.ERROR);
+                        return null;
+                    });
+        }
     }
 
     /**

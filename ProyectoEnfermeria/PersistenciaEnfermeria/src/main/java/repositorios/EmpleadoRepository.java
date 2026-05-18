@@ -8,7 +8,10 @@ import org.springframework.data.repository.query.Param;
 
 /**
  *
- * @author Leonardo Flores Leyva - 252390
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public interface EmpleadoRepository extends JpaRepository<Empleado, Integer> {
 
@@ -19,9 +22,9 @@ public interface EmpleadoRepository extends JpaRepository<Empleado, Integer> {
             + "LOWER(e.apellidoMaterno) LIKE LOWER(CONCAT('%', :texto, '%'))")
     List<Empleado> findByNameFilter(@Param("texto") String filtro);
 
-    @Query(value = "SELECT e.* FROM empleados e " +
-               "LEFT JOIN expedientes_medicos ex ON ex.id_empleado = e.id_empleado " +
-               "WHERE ex.id_expediente IS NULL", 
-       nativeQuery = true)
-List<Empleado> findEmpleadosSinExpediente();
+    @Query(value = "SELECT e.* FROM empleados e "
+            + "LEFT JOIN expedientes_medicos ex ON ex.id_empleado = e.id_empleado "
+            + "WHERE ex.id_expediente IS NULL",
+            nativeQuery = true)
+    List<Empleado> findEmpleadosSinExpediente();
 }

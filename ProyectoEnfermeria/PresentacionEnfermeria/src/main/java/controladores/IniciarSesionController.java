@@ -12,6 +12,7 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
@@ -21,8 +22,10 @@ import utilerias.User;
 /**
  * FXML Controller class
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
  * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class IniciarSesionController {
 
@@ -107,6 +110,7 @@ public class IniciarSesionController {
             stage.setTitle("Menu Principal - Distrito de Riego");
 
             stage.setScene(scene);
+            stage.getIcons().add(new Image(getClass().getResource("/images/logo.png").toExternalForm()));
             stage.show();
 
             // 4. CERRAR la ventana de Login

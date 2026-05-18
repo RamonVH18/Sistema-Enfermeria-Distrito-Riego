@@ -12,7 +12,10 @@ import java.time.LocalDate;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @Entity
 public class RegistroMedico implements Serializable {

@@ -23,8 +23,10 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Controlador para la generación de reportes.
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
  * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @RestController
 @RequestMapping("/reportes")

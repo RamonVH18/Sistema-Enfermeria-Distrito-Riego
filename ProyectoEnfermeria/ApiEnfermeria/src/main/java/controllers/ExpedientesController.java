@@ -22,7 +22,10 @@ import response.SignosVitalesResponse;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @RestController
 @RequestMapping("/expedientes")

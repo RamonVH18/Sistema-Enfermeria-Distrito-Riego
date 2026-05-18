@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controladores;
 
 import clienteApi.ClienteApi;
@@ -30,10 +26,13 @@ import utilerias.SesionExpedientes;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
-public class RegistroAntecedentesController implements Initializable{
-    
+public class RegistroAntecedentesController implements Initializable {
+
     @FXML
     private ComboBox<EmpleadoSinExpedienteDTO> cbEmpleado;
     @FXML
@@ -61,18 +60,17 @@ public class RegistroAntecedentesController implements Initializable{
         iniciarTablaAntecedentes();
         sesion = SesionExpedientes.getInstance();
         sesion.inyectarControllerAntecedentes(this);
-        
+
     }
 
-    
     private void iniciarTablaAntecedentes() {
-        
+
         tblAntecedentes.setItems(listaAntecedentes);
 
         colTipo.setCellValueFactory(new PropertyValueFactory<>("tipoDetalle"));
         colDescripcion.setCellValueFactory(new PropertyValueFactory<>("detalle"));
     }
-    
+
     private void iniciarComboBoxes() {
         clienteApi.obtenerInfoConfiguracionExpediente().thenAccept(info -> {
             config = info;
@@ -133,7 +131,7 @@ public class RegistroAntecedentesController implements Initializable{
         txtDescripcion.clear();
         txtDescripcion.requestFocus();
     }
-    
+
     public AgregarExpedienteRequest obtenerDatos() {
         AgregarExpedienteRequest agregarExpediente = new AgregarExpedienteRequest();
         agregarExpediente.setAntecedentes(listaAntecedentes);
@@ -146,7 +144,7 @@ public class RegistroAntecedentesController implements Initializable{
         agregarExpediente.setIdEmpleado(cbEmpleado.getValue().getIdEmpleado());
         return agregarExpediente;
     }
-    
+
     /**
      * Metodo Auxiliar para mostrar una ventana
      *

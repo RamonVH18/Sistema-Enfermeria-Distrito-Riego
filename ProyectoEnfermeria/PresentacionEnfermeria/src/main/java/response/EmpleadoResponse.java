@@ -1,12 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package response;
 
 /**
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class EmpleadoResponse {
 
@@ -18,54 +17,31 @@ public class EmpleadoResponse {
     private String puesto;
 
     // Constructores, Getters y Setters
-    public EmpleadoResponse() {
-    }
+    public EmpleadoResponse() {}
 
-    public Long getIdEmpleado() {
-        return idEmpleado;
-    }
+    public Long getIdEmpleado() {return idEmpleado;}
 
-    public void setIdEmpleado(Long idEmpleado) {
-        this.idEmpleado = idEmpleado;
-    }
+    public void setIdEmpleado(Long idEmpleado) {this.idEmpleado = idEmpleado;}
 
-    public String getNombreCompleto() {
-        return nombreCompleto;
-    }
+    public String getNombreCompleto() {return nombreCompleto;}
 
     public void setNombreCompleto(String nombreCompleto) {
         this.nombreCompleto = nombreCompleto;
     }
 
-    public String getArea() {
-        return area;
-    }
+    public String getArea() {return area;}
 
-    public void setArea(String area) {
-        this.area = area;
-    }
+    public void setArea(String area) {this.area = area;}
 
-    public Integer getEdad() {
-        return edad;
-    }
+    public Integer getEdad() {return edad;}
 
-    public void setEdad(Integer edad) {
-        this.edad = edad;
-    }
+    public void setEdad(Integer edad) {this.edad = edad;}
 
-    public String getTipoSangre() {
-        return tipoSangre;
-    }
+    public String getTipoSangre() {return tipoSangre;}
 
-    public void setTipoSangre(String tipoSangre) {
-        this.tipoSangre = tipoSangre;
-    }
+    public void setTipoSangre(String tipoSangre) {this.tipoSangre = tipoSangre;}
 
-    public String getPuesto() {
-        return puesto;
-    }
+    public String getPuesto() {return puesto;}
 
-    public void setPuesto(String puesto) {
-        this.puesto = puesto;
-    }
+    public void setPuesto(String puesto) {this.puesto = puesto;}
 }

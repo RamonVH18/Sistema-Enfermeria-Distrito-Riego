@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package interfaces;
 
 import dtos.EmpleadoDTO;
@@ -11,17 +7,14 @@ import response.EmpleadoOptionResponse;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public interface IServicioEmpleado {
-    
     public List<EmpleadoOptionResponse> obtenerEmpleados();
-    
     public List<EmpleadoOptionResponse> obtenerEmpleadosPorNombre(@Valid String filtroNombre);
-    
     public List<EmpleadoDTO> obtenerPacientesHistorial();
-    
-    public List<EmpleadoDTO> obtenerTodosPacientes();
-    
-    
+    public List<EmpleadoDTO> obtenerTodosPacientes();   
 }

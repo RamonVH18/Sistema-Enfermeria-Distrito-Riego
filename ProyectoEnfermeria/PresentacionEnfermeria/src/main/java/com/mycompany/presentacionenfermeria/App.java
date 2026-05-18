@@ -7,9 +7,13 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import javafx.scene.image.Image;
 
 /**
- * JavaFX App
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class App extends Application {
 
@@ -19,11 +23,9 @@ public class App extends Application {
     public void start(Stage stage) throws Exception {
         Parent root = FXMLLoader.load(getClass().getResource("/vistas/IniciarSesion.fxml"));
         scene = new Scene(root);
-
-        // Vinculamos el CSS
-        scene.getStylesheets().add(getClass().getResource("/styles/menuprincipal.css").toExternalForm());
-
+        scene.getStylesheets().add(getClass().getResource("/styles/iniciarsesion.css").toExternalForm());
         stage.setScene(scene);
+        stage.getIcons().add(new Image(getClass().getResource("/images/logo.png").toExternalForm()));
         stage.show();
     }
 

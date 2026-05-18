@@ -6,8 +6,6 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TableColumn?>
-<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
@@ -21,25 +19,19 @@
 
     <Label alignment="CENTER" maxWidth="Infinity" styleClass="form-title" text="Agendar Nueva Cita" />
 
-    <VBox spacing="5">
+    <VBox alignment="CENTER_LEFT" spacing="10.0">
         <Label styleClass="form-label" text="Nombre del Paciente" />
-      <TextField id="tfBusqueda" fx:id="tfBusqueda" />
-      <TableView id="tResultados" fx:id="tResultados" prefHeight="200.0" prefWidth="200.0">
-        <columns>
-          <TableColumn fx:id="tColumna" prefWidth="75.0" styleClass="tColumna" text="Resultados" />
-        </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
-      </TableView>
+        <TextField id="tfBusqueda" fx:id="tfBusqueda" />
+        <ComboBox id="cbPaciente" fx:id="cbPaciente" maxWidth="1.7976931348623157E308" />
     </VBox>
 
     <VBox spacing="5">
         <Label styleClass="form-label" text="Fecha" />
         <DatePicker id="fecha-picker" fx:id="dpFechaCita" maxWidth="Infinity">
-         <cursor>
-            <Cursor fx:constant="HAND" />
-         </cursor></DatePicker>
+            <cursor>
+                <Cursor fx:constant="HAND" />
+            </cursor>
+        </DatePicker>
     </VBox>
 
     <VBox spacing="5">
@@ -62,7 +54,7 @@
                 <Cursor fx:constant="HAND" />
             </cursor>
         </Button>
-        <Button fx:id="btnAgendar" onAction="#guardarCita" styleClass="btn-submit" text="Agendar Cita">
+        <Button fx:id="btnAgendar" onAction="#guardarCita" onKeyPressed="#enterCita" styleClass="btn-submit" text="Agendar Cita">
             <cursor>
                 <Cursor fx:constant="HAND" />
             </cursor>

@@ -157,7 +157,7 @@ public class ValidarActualizarCitaRequestTest {
         nuevaCita.setNuevaFechaHora(NUEVA_FECHA_HORA_IDEAL);
         // Omite las validaciones de negocio
         when(citaRepository.findById(nuevaCita.getIdCita())).thenReturn(Optional.of(citaOriginal));
-        when(citaRepository.findByFechaHora(nuevaCita.getNuevaFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(nuevaCita.getNuevaFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita(
                 citaOriginal.getIdCita(), 
                 NUEVA_FECHA_HORA_IDEAL, 

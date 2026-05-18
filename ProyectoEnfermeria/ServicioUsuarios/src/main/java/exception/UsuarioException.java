@@ -5,10 +5,12 @@ import webExceptions.BusinessException;
 
 /**
  *
- * @author Leonardo Flores Leyva - 00000252390
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class UsuarioException extends BusinessException  {
-
     /**
      * Creates a new instance of <code>CitasException</code> without detail
      * message.
@@ -16,16 +18,7 @@ public class UsuarioException extends BusinessException  {
      * @param status
      * @param codigo
      */
-
     public UsuarioException(String mensaje, HttpStatus status, String codigo) {
         super(mensaje, status, codigo);
     }
-
-    /**
-     * Constructs an instance of <code>CitasException</code> with the specified
-     * detail message.
-     *
-     * @param msg the detail message.
-     */
-    
 }

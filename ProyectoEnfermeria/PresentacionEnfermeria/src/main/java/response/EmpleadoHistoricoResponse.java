@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package response;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -9,7 +5,10 @@ import java.time.LocalDate;
 
 /**
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class EmpleadoHistoricoResponse {
@@ -27,68 +26,35 @@ public class EmpleadoHistoricoResponse {
         return nombres + " " + apellidoPaterno + " " + apellidoMaterno;
     }
 
-    public Integer getIdEmpleado() {
-        return idEmpleado;
-    }
+    public Integer getIdEmpleado() {return idEmpleado;}
 
-    public void setIdEmpleado(Integer idEmpleado) {
-        this.idEmpleado = idEmpleado;
-    }
+    public void setIdEmpleado(Integer idEmpleado) {this.idEmpleado = idEmpleado;}
 
-    public String getNombres() {
-        return nombres;
-    }
+    public String getNombres() {return nombres;}
 
-    public void setNombres(String nombres) {
-        this.nombres = nombres;
-    }
+    public void setNombres(String nombres) {this.nombres = nombres;}
 
-    public String getApellidoPaterno() {
-        return apellidoPaterno;
-    }
+    public String getApellidoPaterno() {return apellidoPaterno;}
 
-    public void setApellidoPaterno(String apellidoPaterno) {
-        this.apellidoPaterno = apellidoPaterno;
-    }
+    public void setApellidoPaterno(String apellidoPaterno) {this.apellidoPaterno = apellidoPaterno;}
 
-    public String getApellidoMaterno() {
-        return apellidoMaterno;
-    }
+    public String getApellidoMaterno() {return apellidoMaterno;}
 
-    public void setApellidoMaterno(String apellidoMaterno) {
-        this.apellidoMaterno = apellidoMaterno;
-    }
+    public void setApellidoMaterno(String apellidoMaterno) {this.apellidoMaterno = apellidoMaterno;}
 
-    public LocalDate getFechaNacimiento() {
-        return fechaNacimiento;
-    }
+    public LocalDate getFechaNacimiento() {return fechaNacimiento;}
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
-        this.fechaNacimiento = fechaNacimiento;
-    }
+    public void setFechaNacimiento(LocalDate fechaNacimiento) {this.fechaNacimiento = fechaNacimiento;}
 
-    public String getArea() {
-        return area;
-    }
+    public String getArea() {return area;}
 
-    public void setArea(String area) {
-        this.area = area;
-    }
+    public void setArea(String area) {this.area = area;}
 
-    public Integer getEdad() {
-        return edad;
-    }
+    public Integer getEdad() {return edad;}
 
-    public void setEdad(Integer edad) {
-        this.edad = edad;
-    }
+    public void setEdad(Integer edad) {this.edad = edad;}
 
-    public String getTipoSangre() {
-        return tipoSangre;
-    }
+    public String getTipoSangre() {return tipoSangre;}
 
-    public void setTipoSangre(String tipoSangre) {
-        this.tipoSangre = tipoSangre;
-    }
-
+    public void setTipoSangre(String tipoSangre) {this.tipoSangre = tipoSangre;}
 }

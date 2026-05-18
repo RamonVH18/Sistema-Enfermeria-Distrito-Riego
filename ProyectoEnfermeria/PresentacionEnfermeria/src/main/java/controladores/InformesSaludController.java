@@ -29,7 +29,10 @@ import org.apache.pdfbox.rendering.PDFRenderer;
 /**
  * Controlador para la pantalla de Informes de Salud.
  *
- * @author isaac
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class InformesSaludController implements Initializable {
 
@@ -54,7 +57,7 @@ public class InformesSaludController implements Initializable {
                 ImageView imageView = new ImageView(imagenJavaFX);
                 imageView.setPreserveRatio(true);
                 imageView.setSmooth(true);
-                imageView.setFitWidth(pdfViewer.getWidth() - 30);
+                imageView.setFitWidth(pdfViewer.getWidth() * 0.9);
 
                 imageView.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 10, 0, 0, 5);");
 

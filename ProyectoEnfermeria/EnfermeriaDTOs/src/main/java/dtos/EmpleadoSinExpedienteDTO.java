@@ -1,12 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package dtos;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class EmpleadoSinExpedienteDTO {
     
@@ -14,28 +13,18 @@ public class EmpleadoSinExpedienteDTO {
     
     private String nombreEmpleado;
 
-    public EmpleadoSinExpedienteDTO() {
-    }
+    public EmpleadoSinExpedienteDTO() {}
 
     public EmpleadoSinExpedienteDTO(Integer idEmpleado, String nombreEmpleado) {
         this.idEmpleado = idEmpleado;
         this.nombreEmpleado = nombreEmpleado;
     }
 
-    public Integer getIdEmpleado() {
-        return idEmpleado;
-    }
+    public Integer getIdEmpleado() {return idEmpleado;}
 
-    public void setIdEmpleado(Integer idEmpleado) {
-        this.idEmpleado = idEmpleado;
-    }
+    public void setIdEmpleado(Integer idEmpleado) {this.idEmpleado = idEmpleado;}
 
-    public String getNombreEmpleado() {
-        return nombreEmpleado;
-    }
+    public String getNombreEmpleado() {return nombreEmpleado;}
 
-    public void setNombreEmpleado(String nombreEmpleado) {
-        this.nombreEmpleado = nombreEmpleado;
-    }
-    
+    public void setNombreEmpleado(String nombreEmpleado) {this.nombreEmpleado = nombreEmpleado;}
 }

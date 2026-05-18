@@ -4,7 +4,10 @@ import javafx.beans.property.SimpleStringProperty;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class RegistroAgudezaVisual {
     private final SimpleStringProperty ojo = new SimpleStringProperty(); // "OJO DER." u "OJO IZQ."

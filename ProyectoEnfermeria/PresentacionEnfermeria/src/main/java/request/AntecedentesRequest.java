@@ -1,12 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package request;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class AntecedentesRequest {
     
@@ -14,8 +13,7 @@ public class AntecedentesRequest {
     private String tipoDetalle;
     private String detalle;
 
-    public AntecedentesRequest() {
-    }
+    public AntecedentesRequest() {}
 
     public AntecedentesRequest(Integer idDetalle, String tipoDetalle, String detalle) {
         this.idDetalle = idDetalle;
@@ -23,30 +21,15 @@ public class AntecedentesRequest {
         this.detalle = detalle;
     }
 
-    public Integer getIdDetalle() {
-        return idDetalle;
-    }
+    public Integer getIdDetalle() {return idDetalle;}
 
-    public void setIdDetalle(Integer idDetalle) {
-        this.idDetalle = idDetalle;
-    }
+    public void setIdDetalle(Integer idDetalle) {this.idDetalle = idDetalle;}
 
-    public String getTipoDetalle() {
-        return tipoDetalle;
-    }
+    public String getTipoDetalle() {return tipoDetalle;}
 
-    public void setTipoDetalle(String tipoDetalle) {
-        this.tipoDetalle = tipoDetalle;
-    }
+    public void setTipoDetalle(String tipoDetalle) {this.tipoDetalle = tipoDetalle;}
 
-    public String getDetalle() {
-        return detalle;
-    }
+    public String getDetalle() {return detalle;}
 
-    public void setDetalle(String detalle) {
-        this.detalle = detalle;
-    }
-
-  
-    
+    public void setDetalle(String detalle) {this.detalle = detalle;}    
 }

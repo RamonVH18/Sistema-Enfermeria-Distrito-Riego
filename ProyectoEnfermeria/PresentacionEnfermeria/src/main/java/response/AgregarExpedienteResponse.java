@@ -1,30 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package response;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class AgregarExpedienteResponse {
 
     private Integer idExpediente;
 
-    public AgregarExpedienteResponse() {
-    }
+    public AgregarExpedienteResponse() {}
 
-    public AgregarExpedienteResponse(Integer idExpediente) {
-        this.idExpediente = idExpediente;
-    }
+    public AgregarExpedienteResponse(Integer idExpediente) {this.idExpediente = idExpediente;}
 
-    public Integer getIdExpediente() {
-        return idExpediente;
-    }
+    public Integer getIdExpediente() {return idExpediente;}
 
-    public void setIdExpediente(Integer idExpediente) {
-        this.idExpediente = idExpediente;
-    }
+    public void setIdExpediente(Integer idExpediente) {this.idExpediente = idExpediente;}
     
 }

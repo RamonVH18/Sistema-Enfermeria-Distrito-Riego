@@ -37,7 +37,10 @@ import response.SignosVitalesResponse;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class ClienteApi {
 
@@ -111,7 +114,7 @@ public class ClienteApi {
             return CompletableFuture.failedFuture(e);
         }
     }
-    
+
     public CompletableFuture<List<CitaPendienteResponse>> obtenerCitasPendientes() {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/citas?estado=PENDIENTE"))
@@ -243,35 +246,37 @@ public class ClienteApi {
         return handleResponse(client.sendAsync(request, HttpResponse.BodyHandlers.ofString()),
                 SignosVitalesResponse.class);
     }
-    
+
     public CompletableFuture<Map<String, List<DetalleResponse>>> obtenerAntecedentesEmpleado(Integer id) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/expedientes/antecedentes/" + id))
                 .GET()
                 .build();
         return handleResponse(client.sendAsync(request, HttpResponse.BodyHandlers.ofString()),
-                new TypeReference<Map<String, List<DetalleResponse>>>(){});
+                new TypeReference<Map<String, List<DetalleResponse>>>() {
+        });
     }
-    
+
     public CompletableFuture<Map<String, AtributoFisicoResponse>> obtenerAtributosFisicosEmpleado(Integer id) {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/expedientes/atributos/" + id))
                 .GET()
                 .build();
         return handleResponse(client.sendAsync(request, HttpResponse.BodyHandlers.ofString()),
-                new TypeReference<Map<String, AtributoFisicoResponse>>(){});
+                new TypeReference<Map<String, AtributoFisicoResponse>>() {
+        });
     }
-    
+
     public CompletableFuture<ExpedienteConfigResponse> obtenerInfoConfiguracionExpediente() {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/expedientes/config"))
                 .GET()
                 .build();
-        return handleResponse(client.sendAsync(request, HttpResponse.BodyHandlers.ofString()), 
+        return handleResponse(client.sendAsync(request, HttpResponse.BodyHandlers.ofString()),
                 ExpedienteConfigResponse.class);
     }
-    
-    public CompletableFuture<AgregarExpedienteResponse>  agregarExpedienteEmpleado(AgregarExpedienteRequest agregarExpediente) {
+
+    public CompletableFuture<AgregarExpedienteResponse> agregarExpedienteEmpleado(AgregarExpedienteRequest agregarExpediente) {
         try {
             String json = mapper.writeValueAsString(agregarExpediente);
             HttpRequest request = HttpRequest.newBuilder()
@@ -301,5 +306,4 @@ public class ClienteApi {
         }
 
     }
-
 }

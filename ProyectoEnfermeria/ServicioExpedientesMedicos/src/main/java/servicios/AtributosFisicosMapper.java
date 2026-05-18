@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package servicios;
 
 import AtributosFisicos.AgudezaVisual;
@@ -12,24 +8,20 @@ import jakarta.xml.bind.JAXBContext;
 import jakarta.xml.bind.JAXBException;
 import jakarta.xml.bind.Marshaller;
 import jakarta.xml.bind.Unmarshaller;
-import java.io.File;
 import java.io.StringReader;
 import java.io.StringWriter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
-import java.util.logging.Level;
-import java.util.logging.Logger;
-import javax.xml.XMLConstants;
-import javax.xml.validation.Schema;
-import javax.xml.validation.SchemaFactory;
-import org.xml.sax.SAXException;
 import response.AtributoFisicoResponse;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class AtributosFisicosMapper {
 
@@ -56,7 +48,7 @@ public class AtributosFisicosMapper {
         }
         return map;
     }
-    
+
     public static String convertirPropiedadesAXML(Map<String, Object> props, AtributoFisico tipoAtributo) {
         if (tipoAtributo.equals(AtributoFisico.AGUDEZA_VISUAL)) {
             AgudezaVisual agudezaVisual = AgudezaVisual.fromMap(props);
@@ -65,7 +57,7 @@ public class AtributosFisicosMapper {
         AtributoBase atributoBase = AtributoBase.fromMap(props, tipoAtributo);
         return generarXmlAtributo(atributoBase);
     }
-    
+
     private static String generarXMLAgudezaVisual(AgudezaVisual agudeza) {
         try {
             JAXBContext context = JAXBContext.newInstance(AgudezaVisual.class);
@@ -74,7 +66,6 @@ public class AtributosFisicosMapper {
 //            SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
 //            Schema schema = sf.newSchema(new File("src/main/resources/xsd/AgudezaVisual.xsd"));
 //            marshaller.setSchema(schema);
-
             // No necesitamos que sea "bonito" (indentado) para la base de datos, 
             // así ahorramos espacio en el disco.
             marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.FALSE);
@@ -85,11 +76,12 @@ public class AtributosFisicosMapper {
             return sw.toString(); // Este es el String que irá al SQL
         } catch (JAXBException e) {
             throw new RuntimeException("Error al mapear el objeto: " + e.getMessage());
-        } /*catch (SAXException ex) {
+        }
+        /*catch (SAXException ex) {
             Logger.getLogger(AtributosFisicosMapper.class.getName()).log(Level.SEVERE, null, ex);
         }
         return null;
-        */
+         */
     }
 
     private static AtributoFisicoResponse obtenerAgudezaVisual(DetalleExtra d) {
@@ -128,30 +120,30 @@ public class AtributosFisicosMapper {
             return null;
         }
     }
-    
+
     public static String generarXmlAtributo(AtributoBase atributo) {
-    try {
-        // 1. Crear el contexto con la clase base
-        JAXBContext context = JAXBContext.newInstance(AtributoBase.class);
+        try {
+            // 1. Crear el contexto con la clase base
+            JAXBContext context = JAXBContext.newInstance(AtributoBase.class);
 
-        // 2. Crear el Marshaller (el que "ordena" los datos hacia afuera)
-        Marshaller marshaller = context.createMarshaller();
+            // 2. Crear el Marshaller (el que "ordena" los datos hacia afuera)
+            Marshaller marshaller = context.createMarshaller();
 
-        // 3. Configuración (Opcional pero recomendada para que el XML sea legible)
-        marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.FALSE);
+            // 3. Configuración (Opcional pero recomendada para que el XML sea legible)
+            marshaller.setProperty(Marshaller.JAXB_FORMATTED_OUTPUT, Boolean.FALSE);
 
-        // 4. El "destino" de los datos (un StringWriter en este caso)
-        StringWriter writer = new StringWriter();
+            // 4. El "destino" de los datos (un StringWriter en este caso)
+            StringWriter writer = new StringWriter();
 
-        // 5. El acto final: Convertir el objeto a XML
-        marshaller.marshal(atributo, writer);
+            // 5. El acto final: Convertir el objeto a XML
+            marshaller.marshal(atributo, writer);
 
-        return writer.toString();
+            return writer.toString();
 
-    } catch (JAXBException e) {
-        System.err.println("Error al serializar el objeto a XML");
-        e.printStackTrace();
-        return null;
+        } catch (JAXBException e) {
+            System.err.println("Error al serializar el objeto a XML");
+            e.printStackTrace();
+            return null;
+        }
     }
-}
 }

@@ -147,7 +147,7 @@ public class ValidarCrearCitaTest {
         when(empleadoRepository.findById(cita.getIdEmpleado())).thenReturn(Optional.of(empleadoFicticio));
         
         // Cuando se busque la cita por su fecha y hora, deberá retornar una cita existente
-        when(citaRepository.findByFechaHora(cita.getFechaHora())).thenReturn(Optional.of(citaExistente));
+        when(citaRepository.findByFechaHoraAndEstado(cita.getFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.of(citaExistente));
         
         // Si se intenta registrar la nueva cita, devolverá una Cita vacía
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita());
@@ -162,7 +162,7 @@ public class ValidarCrearCitaTest {
         assertTrue(error.getMessage().contains("Ya existe una cita con la misma fecha y hora."));
         
         // Verifica que el método findByFechaHora haya sido llamado una vez
-        verify(citaRepository, times(1)).findByFechaHora(any(LocalDateTime.class));
+        verify(citaRepository, times(1)).findByFechaHoraAndEstado(any(LocalDateTime.class), any(EstadoCita.class));
         // Verifica que no se haya llamado al método save()
         verify(citaRepository, never()).save(any(Cita.class));
     }
@@ -175,7 +175,7 @@ public class ValidarCrearCitaTest {
                
         // Omite las validaciones de negocio del enfermero y de la fecha y hora
         when(enfermeroRepository.findById(cita.getIdEnfermero())).thenReturn(Optional.of(enfermeroFicticio));
-        when(citaRepository.findByFechaHora(cita.getFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(cita.getFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         
         // Cuando se busque al empleado por su id, devolverá un objeto de la clase Optional vacío
         when(empleadoRepository.findById(cita.getIdEmpleado())).thenReturn(Optional.empty());
@@ -206,7 +206,7 @@ public class ValidarCrearCitaTest {
                
         // Omite las validaciones de negocio del empleado y de la fecha y hora
         when(empleadoRepository.findById(cita.getIdEmpleado())).thenReturn(Optional.of(empleadoFicticio));
-        when(citaRepository.findByFechaHora(cita.getFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(cita.getFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         
         // Cuando se busque al enfermero por su id, devolverá un objeto de la clase Optional vacío
         when(enfermeroRepository.findById(cita.getIdEnfermero())).thenReturn(Optional.empty());
@@ -237,7 +237,7 @@ public class ValidarCrearCitaTest {
         // Pasa las validaciones de negocio de los tres parámetros de la solicitud
         when(empleadoRepository.findById(cita.getIdEmpleado())).thenReturn(Optional.of(empleadoFicticio));
         when(enfermeroRepository.findById(cita.getIdEnfermero())).thenReturn(Optional.of(enfermeroFicticio));
-        when(citaRepository.findByFechaHora(cita.getFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(cita.getFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         
         // Si se intenta registrar la nueva cita, devolverá una Cita con los datos de la nueva cita y un nuevo ID
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita(
@@ -256,7 +256,7 @@ public class ValidarCrearCitaTest {
         // Verifica si se llamó exactamente una vez el método findById() del repositorio de enfermeros
         verify(enfermeroRepository, times(1)).findById(anyInt());
         // Verifica si se llamó exactamente una vez el método findByFechaHora() del repositorio de citas
-        verify(citaRepository, times(1)).findByFechaHora(any(LocalDateTime.class));
+        verify(citaRepository, times(1)).findByFechaHoraAndEstado(any(LocalDateTime.class), any(EstadoCita.class));
         // Verifica si se llamó exactamente una vez el método save() del repositorio de citas
         verify(citaRepository, times(1)).save(any(Cita.class));
         

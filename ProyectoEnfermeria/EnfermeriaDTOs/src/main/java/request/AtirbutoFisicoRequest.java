@@ -1,14 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package request;
 
 import java.util.Map;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class AtirbutoFisicoRequest {
     
@@ -16,29 +15,20 @@ public class AtirbutoFisicoRequest {
     
     private Map<String, Object> propiedades;
 
-    public AtirbutoFisicoRequest() {
-    }
+    public AtirbutoFisicoRequest() {}
 
     public AtirbutoFisicoRequest(Integer idDetalle, Map<String, Object> propiedades) {
         this.idDetalle = idDetalle;
         this.propiedades = propiedades;
     }
 
-    public Integer getIdDetalle() {
-        return idDetalle;
-    }
+    public Integer getIdDetalle() {return idDetalle;}
 
-    public void setIdDetalle(Integer idDetalle) {
-        this.idDetalle = idDetalle;
-    }
+    public void setIdDetalle(Integer idDetalle) {this.idDetalle = idDetalle;}
 
-    public Map<String, Object> getPropiedades() {
-        return propiedades;
-    }
+    public Map<String, Object> getPropiedades() {return propiedades;}
 
     public void setPropiedades(Map<String, Object> propiedades) {
         this.propiedades = propiedades;
-    }
-    
-    
+    }    
 }

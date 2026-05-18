@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package AtributosFisicos;
 
 import enums.AtributoFisico;
@@ -17,7 +13,10 @@ import java.util.Map;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @XmlRootElement(name = "AtributoBase")
 @XmlAccessorType(XmlAccessType.FIELD)
@@ -54,13 +53,9 @@ public class AtributoBase {
         return new AtributoBase(tipo, partes);
     }
 
-    public List<ParteCuerpo> getPartes() {
-        return partes;
-    }
+    public List<ParteCuerpo> getPartes() {return partes;}
 
-    public void setPartes(List<ParteCuerpo> partes) {
-        this.partes = partes;
-    }
+    public void setPartes(List<ParteCuerpo> partes) {this.partes = partes;}
     
     public Map<String, Object> toMap() {
         Map<String, Object> map = new HashMap<>();
@@ -82,8 +77,7 @@ class ParteCuerpo {
 
     private String nota;
 
-    public ParteCuerpo() {
-    }
+    public ParteCuerpo() {}
 
     public ParteCuerpo(String nombre, String estado, String nota) {
         this.nombre = nombre;
@@ -92,29 +86,17 @@ class ParteCuerpo {
     }
 
     // Getters y Setters
-    public String getNombre() {
-        return nombre;
-    }
+    public String getNombre() {return nombre;}
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
+    public void setNombre(String nombre) {this.nombre = nombre;}
 
-    public String getEstado() {
-        return estado;
-    }
+    public String getEstado() {return estado;}
 
-    public void setEstado(String estado) {
-        this.estado = estado;
-    }
+    public void setEstado(String estado) {this.estado = estado;}
 
-    public String getNota() {
-        return nota;
-    }
+    public String getNota() {return nota;}
 
-    public void setNota(String nota) {
-        this.nota = nota;
-    }
+    public void setNota(String nota) {this.nota = nota;}
     
     public Map<String, String> toMap() {
         Map<String, String> map = new HashMap<>();

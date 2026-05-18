@@ -70,13 +70,6 @@
     -fx-text-fill: white;
 }
 
-/* Botón Secundario (Volver) */
-.btn-secondary {
-    -fx-background-color: black;
-    -fx-text-fill: white;
-    -fx-border-radius: 8px;
-}
-
 #reagendar-btn{
     -fx-background-color: #1a5ac1;
     -fx-text-fill: white;

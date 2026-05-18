@@ -1,41 +1,29 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controladores;
 
 import clienteApi.ClienteApi;
-import dtos.EmpleadoSinExpedienteDTO;
-import java.io.IOException;
 import java.net.URL;
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
-import javafx.scene.control.TableView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
-import javafx.util.StringConverter;
 import request.AgregarExpedienteRequest;
 import request.AtributosFisicosRequest;
-import response.AgregarExpedienteResponse;
 import response.ExpedienteConfigResponse;
-import utilerias.RegistroAtributo;
 import utilerias.SesionExpedientes;
 import utilerias.TablaAgudezaVisual;
 import utilerias.TablaRegistro;
 
 /**
  *
- * @author Ramon Valencia
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class RegistrarExpedienteController implements Initializable {
 
@@ -62,7 +50,7 @@ public class RegistrarExpedienteController implements Initializable {
 
     private Map<String, Integer> idAtributos;
     private Map<String, AtributosFisicosRequest> atributos;
-    
+
     private final String KEY_AGUDEZA_VISUAL = "AGUDEZA_VISUAL";
     private final String KEY_CABEZA = "CABEZA";
     private final String KEY_OJOS = "OJOS";
@@ -78,10 +66,10 @@ public class RegistrarExpedienteController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
+
         tablaAgudezaVisual = new TablaAgudezaVisual();
         contenedorExploracion.getChildren().add(tablaAgudezaVisual);
-        
+
         tablaCabeza = new TablaRegistro(KEY_CABEZA, new String[]{"FORMA", "TAMAÑO", "PELO", "CARA"});
         contenedorExploracion.getChildren().add(tablaCabeza);
 
@@ -130,7 +118,7 @@ public class RegistrarExpedienteController implements Initializable {
 
     @FXML
     private void guardarExpediente() {
-        
+
         tablaAgudezaVisual.crearMapa();
         tablaCabeza.crearMapa();
         tablaOjos.crearMapa();

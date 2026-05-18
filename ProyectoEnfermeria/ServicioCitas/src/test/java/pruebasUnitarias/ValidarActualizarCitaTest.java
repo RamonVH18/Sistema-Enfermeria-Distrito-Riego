@@ -154,7 +154,7 @@ public class ValidarActualizarCitaTest {
     @Test
     public void rcsc01(){
         // Omite la validación de la nueva fecha y hora
-        when(citaRepository.findByFechaHora(nuevaCita.getNuevaFechaHora())).thenReturn(null);
+        when(citaRepository.findByFechaHoraAndEstado(nuevaCita.getNuevaFechaHora(), EstadoCita.PENDIENTE)).thenReturn(null);
         
         // Cuando se busque la cita original, a partir del id de la cita asociado a la solicitud, se regresará un objeto Optional vacío
         when(citaRepository.findById(nuevaCita.getIdCita())).thenReturn(Optional.empty());
@@ -195,7 +195,7 @@ public class ValidarActualizarCitaTest {
                  new Enfermero()
          );
         // Cuando se busque una cita a partir de la fecha y hora de la nueva fecha y hora, retornará una cita existente
-        when(citaRepository.findByFechaHora(nuevaCita.getNuevaFechaHora())).thenReturn(Optional.of(citaExistente));
+        when(citaRepository.findByFechaHoraAndEstado(nuevaCita.getNuevaFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.of(citaExistente));
          
         // Si se intenta actualizar la cita, se devolverá una cita vacía
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita());
@@ -210,7 +210,7 @@ public class ValidarActualizarCitaTest {
         assertTrue(error.getMessage().contains("Ya existe una cita con la misma fecha y hora."));
         
         // Verifica que el método findByFechaHora haya sido llamado una vez
-        verify(citaRepository, times(1)).findByFechaHora(any(LocalDateTime.class));
+        verify(citaRepository, times(1)).findByFechaHoraAndEstado(any(LocalDateTime.class), any(EstadoCita.class));
         // Verifica que no se haya llamado al método save()
         verify(citaRepository, never()).save(any(Cita.class));
     }
@@ -225,7 +225,7 @@ public class ValidarActualizarCitaTest {
         
         // Omite las otras validaciones de negocio
         when(citaRepository.findById(nuevaCita.getIdCita())).thenReturn(Optional.of(citaOriginal));
-        when(citaRepository.findByFechaHora(nuevaCita.getNuevaFechaHora())).thenReturn(Optional.of(citaOriginal));
+        when(citaRepository.findByFechaHoraAndEstado(nuevaCita.getNuevaFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.of(citaOriginal));
          
         // Si se intenta actualizar la cita, se devolverá una cita vacía
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita());
@@ -265,7 +265,7 @@ public class ValidarActualizarCitaTest {
         when(citaRepository.findById(nuevaCita.getIdCita())).thenReturn(Optional.of(citaOriginalFutura));
         
         // Omite la otra validación de negocio
-        when(citaRepository.findByFechaHora(nuevaCita.getNuevaFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(nuevaCita.getNuevaFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         
         // Si se intenta actualizar la cita, se devolverá una cita vacía
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita());
@@ -303,7 +303,7 @@ public class ValidarActualizarCitaTest {
         when(citaRepository.findById(nuevaCita.getIdCita())).thenReturn(Optional.of(citaOriginalNoPendiente));
         
         // Omite la otra validación de negocio
-        when(citaRepository.findByFechaHora(nuevaCita.getNuevaFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(nuevaCita.getNuevaFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         
         // Si se intenta actualizar la cita, se devolverá una cita vacía
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita());
@@ -331,7 +331,7 @@ public class ValidarActualizarCitaTest {
      public void rcsc06(){
         // Pasa las validaciones de negocio de los dos parámetros de la solicitud
         when(citaRepository.findById(nuevaCita.getIdCita())).thenReturn(Optional.of(citaOriginal));
-        when(citaRepository.findByFechaHora(nuevaCita.getNuevaFechaHora())).thenReturn(Optional.empty());
+        when(citaRepository.findByFechaHoraAndEstado(nuevaCita.getNuevaFechaHora(), EstadoCita.PENDIENTE)).thenReturn(Optional.empty());
         
         // Si se intenta registrar la nueva cita, devolverá una Cita con los datos de la nueva cita y un nuevo ID
         when(citaRepository.save(any(Cita.class))).thenReturn(new Cita(
@@ -349,7 +349,7 @@ public class ValidarActualizarCitaTest {
         // Verifica que el método findById haya sido llamado una vez
         verify(citaRepository, times(1)).findById(anyInt());
         // Verifica que el método findByFechaHora haya sido llamado una vez
-        verify(citaRepository, times(1)).findByFechaHora(any(LocalDateTime.class));
+        verify(citaRepository, times(1)).findByFechaHoraAndEstado(any(LocalDateTime.class), any(EstadoCita.class));
         // Verifica si se llamó exactamente una vez el método save() del repositorio de citas
         verify(citaRepository, times(1)).save(any(Cita.class));
         // Verifica que no se haya llamado a más métodos de citaRepository

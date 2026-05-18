@@ -26,7 +26,7 @@
     -fx-background-radius: 5;
 }
 
-#hora-picker, #fecha-picker, #nombre-paciente, #tfBusqueda, #tResultados{
+#hora-picker, #fecha-picker, #nombre-paciente, #tfBusqueda, #cbPaciente{
     -fx-font-size:14px;
 }
 

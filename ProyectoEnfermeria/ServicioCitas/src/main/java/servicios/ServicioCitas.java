@@ -33,7 +33,10 @@ import response.CrearCitaResponse;
 
 /**
  *
- * @author Leonardo Flores Leyva - 252390
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 @Service
 @Validated
@@ -90,7 +93,7 @@ public class ServicioCitas implements IServicioCitas {
         }
 
         // Verifica que la nueva cita no se empalma con una ya existente
-        Cita citaMismaFechaHora = citaRepository.findByFechaHora(cita.getFechaHora()).orElse(null);
+        Cita citaMismaFechaHora = citaRepository.findByFechaHoraAndEstado(cita.getFechaHora(), EstadoCita.PENDIENTE).orElse(null);
         if (citaMismaFechaHora != null) {
             throw new CitasException("Ya existe una cita con la misma fecha y hora.", HttpStatus.BAD_REQUEST, "400");
         }
@@ -165,7 +168,7 @@ public class ServicioCitas implements IServicioCitas {
         }
 
         // Verifica que no exista otra cita con la misma fecha y hora
-        Cita citaMismaFechaHora = citaRepository.findByFechaHora(nuevaFechaHora).orElse(null);
+        Cita citaMismaFechaHora = citaRepository.findByFechaHoraAndEstado(nuevaFechaHora, EstadoCita.PENDIENTE).orElse(null);
         if (citaMismaFechaHora != null) {
             throw new CitasException("Ya existe una cita con la misma fecha y hora.", HttpStatus.BAD_REQUEST, "400");
         }
@@ -202,6 +205,7 @@ public class ServicioCitas implements IServicioCitas {
 
     @Override
     public void cancelar(Integer idCita) {
+        
         Cita citaEliminar = citaRepository.findById(idCita).orElse(null);
         if (citaEliminar == null) {
             throw new CitasException("La cita no existe.", HttpStatus.BAD_REQUEST, "400");
@@ -220,7 +224,6 @@ public class ServicioCitas implements IServicioCitas {
 
         String logMsg = String.format("Cita cancelada exitosamente. Empleado: %s, Operación: %s", nombreEmpleado, msgFechaHora);
         LOG.log(System.Logger.Level.INFO, logMsg);
-
     }
     
     @Override
@@ -244,7 +247,6 @@ public class ServicioCitas implements IServicioCitas {
         LOG.log(System.Logger.Level.INFO, logMsg);
     }
     
-
     @Override
     public List<CitaPendienteResponse> obtenerCitasPendientes() {
         List<CitaPendienteResponse> citasPendientes = new ArrayList<>();

@@ -4,10 +4,12 @@ import enums.EstadoCita;
 import java.time.LocalDateTime;
 import jakarta.validation.constraints.*;
 
-
 /**
  *
- * @author Leonardo Flores Leyva - 252390
+ * @author Rodrigo Tovar Vidal
+ * @author Leonardo Flores Leyva
+ * @author Ramón Valencia Hernández
+ * @author Isaac Eduardo Guerrero Ayón
  */
 public class CrearCitaRequest {
     // Atributos de la cita
